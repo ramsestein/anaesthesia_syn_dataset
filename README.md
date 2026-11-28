@@ -130,5 +130,7 @@ individuales. No contiene datos personales identificables.
 
 ## Licencia
 
-Pendiente de definir por el autor. Revisa también las licencias de las fuentes de
-origen (PMC OA) y de INSPIRE antes de redistribuir datos derivados.
+El **código** de este repositorio se publica bajo licencia **MIT** (ver
+[`LICENSE`](LICENSE)). Los **datos** tienen procedencia propia: revisa las
+licencias de las fuentes de origen (PMC Open Access) y de INSPIRE antes de
+redistribuir el dataset o datos derivados.
