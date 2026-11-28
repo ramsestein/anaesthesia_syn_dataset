@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dataset-syn-anestesia/paciente.schema.json",
+  "title": "Paciente de anestesia (esquema unificado)",
+  "description": "Un paciente perioperatorio. Lo usan la Vía A (extracción de casos clínicos) y la Vía B (síntesis desde cohortes/caso-control). Todo campo desconocido va a null; las enumeraciones incluyen 'no_reportado' cuando aplica.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["procedencia", "demografia", "estado_clinico", "cirugia", "anestesia", "intra_postop"],
+  "properties": {
+
+    "especie": {"enum": ["humano", "no_humano", "no_reportado", null], "default": "humano"},
+
+    "variables_extra": {
+      "type": "object",
+      "description": "Bolsa abierta de variables normalizadas extra que no están en el núcleo (constantes, laboratorio, intraoperatorio, escalas...). Clave = nombre canónico (ver esquema/catalogo_variables.py); valor = número, texto, booleano, null o lista. El paso de cobertura decide cuáles sobreviven (>20%).",
+      "additionalProperties": {
+        "type": ["number", "string", "boolean", "null", "array"]
+      }
+    },
+
+    "procedencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patient_id", "record_type", "source_design"],
+      "properties": {
+        "patient_id": {"type": "string", "description": "UUID o id estable del paciente"},
+        "record_type": {"enum": ["real_extraido", "sintetico"]},
+        "source_design": {"enum": ["casos_clinicos", "casos_control", "cohortes"]},
+        "source_pmid": {"type": ["string", "null"]},
+        "source_pmcid": {"type": ["string", "null"]},
+        "source_study_id": {"type": ["string", "null"], "description": "Para sintéticos: id de la ficha de estudio que los generó"},
+        "source_country": {"type": ["string", "null"], "description": "País del estudio de origen de los pacientes (para subseleccionar cortes)"},
+        "source_year": {"type": ["integer", "null"], "minimum": 1950, "maximum": 2035, "description": "Año de publicación del estudio de origen"},
+        "metodo": {"type": ["string", "null"], "description": "p.ej. 'llm:claude', 'heuristica', 'copula_gaussiana'"},
+        "confianza": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+
+    "demografia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "edad_anios": {"type": ["number", "null"], "minimum": 0, "maximum": 120},
+        "grupo_etario": {"enum": ["neonato", "lactante", "infantil", "adolescente", "adulto", "anciano", "no_reportado", null]},
+        "sexo": {"enum": ["M", "F", "otro", "no_reportado"]},
+        "peso_kg": {"type": ["number", "null"], "minimum": 0.3, "maximum": 400},
+        "talla_cm": {"type": ["number", "null"], "minimum": 20, "maximum": 230},
+        "imc": {"type": ["number", "null"], "minimum": 5, "maximum": 90}
+      }
+    },
+
+    "estado_clinico": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asa": {"enum": [1, 2, 3, 4, 5, 6, null]},
+        "asa_emergencia": {"type": ["boolean", "null"], "description": "modificador E del ASA"},
+        "comorbilidades": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Vocabulario controlado en esquema/vocabularios.py (COMORBILIDADES). Lista vacía = ninguna reportada."
+        },
+        "comorbilidades_texto_libre": {"type": ["string", "null"]},
+        "alergias": {"type": "array", "items": {"type": "string"}},
+        "medicacion_cronica": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "cirugia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "especialidad": {"type": ["string", "null"], "description": "Vocabulario ESPECIALIDADES"},
+        "procedimiento": {"type": ["string", "null"]},
+        "urgencia": {"enum": ["programada", "urgente", "emergente", "no_reportado", null]},
+        "duracion_min": {"type": ["number", "null"], "minimum": 0, "maximum": 2000},
+        "posicion": {"type": ["string", "null"]}
+      }
+    },
+
+    "anestesia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tecnica": {"enum": ["general", "neuroaxial", "regional_periferico", "sedacion", "local", "combinada", "no_aplica", "no_reportado", null]},
+        "mantenimiento": {"enum": ["inhalatorio", "TIVA", "balanceada", "no_aplica", "no_reportado", null]},
+        "farmacos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["farmaco"],
+            "properties": {
+              "farmaco": {"type": "string", "description": "Vocabulario FARMACOS"},
+              "rol": {"enum": ["induccion", "mantenimiento", "bloqueo_neuromuscular", "reversion", "analgesia", "anestesico_local", "sedacion", "vasoactivo", "otro", null]},
+              "dosis": {"type": ["number", "null"]},
+              "unidad": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "bloqueo_neuromuscular": {"type": ["boolean", "null"]},
+        "reversion_bnm": {"enum": ["sugammadex", "neostigmina", "ninguna", "no_aplica", "no_reportado", null]},
+        "via_aerea": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dispositivo": {"enum": ["TOT", "mascarilla_laringea", "mascarilla_facial", "traqueostomia", "canula_nasal", "ninguno", "no_reportado", null]},
+            "via_aerea_dificil": {"type": ["boolean", "null"]},
+            "cormack_lehane": {"enum": [1, 2, 3, 4, null]},
+            "videolaringoscopia": {"type": ["boolean", "null"]}
+          }
+        },
+        "monitorizacion": {
+          "type": "array",
+          "items": {"enum": ["estandar", "invasiva_arterial", "pvc", "BIS", "TOF", "gasto_cardiaco", "ecocardio", "otro"]}
+        }
+      }
+    },
+
+    "intra_postop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eventos_intraop": {"type": "array", "items": {"type": "string"}, "description": "Vocabulario EVENTOS"},
+        "complicaciones": {"type": "array", "items": {"type": "string"}, "description": "Vocabulario COMPLICACIONES"},
+        "ponv": {"type": ["boolean", "null"]},
+        "dolor_eva": {"type": ["number", "null"], "minimum": 0, "maximum": 10},
+        "destino_postop": {"enum": ["planta", "URPA", "UCI", "alta_domicilio", "otro", "no_reportado", null]},
+        "estancia_dias": {"type": ["number", "null"], "minimum": 0, "maximum": 365},
+        "desenlace": {"enum": ["alta", "mortalidad_intrahospitalaria", "mortalidad_30d", "no_reportado", null]}
+      }
+    }
+  }
+}

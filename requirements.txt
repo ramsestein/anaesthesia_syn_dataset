@@ -1,0 +1,14 @@
+# Dependencias del pipeline (Python >= 3.11).
+# Instalar en un entorno virtual:
+#   python -m venv .venv
+#   .venv/Scripts/pip install -r requirements.txt   (Windows)
+#   .venv/bin/pip install -r requirements.txt        (Linux/Mac)
+
+anthropic==2.14.0        # extracción/síntesis con LLM (vías A y B)
+jsonschema==4.26.0       # validación contra paciente.schema.json
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1          # lectura/escritura de Parquet en streaming
+scipy==1.17.1            # tests distribucionales (KS, Wasserstein)
+scikit-learn==1.9.1      # validación por transferencia (C2ST, TSTR)
+matplotlib==3.11.2       # figuras de results/inspire/

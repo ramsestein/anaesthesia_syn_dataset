@@ -1,0 +1,82 @@
+{
+  "cap_por_suborigen": 45453,
+  "objetivos": {
+    "asa_ge3": {
+      "metrica": "auc",
+      "within_inspire": 0.7535,
+      "por_suborigen": {
+        "cohortes": {
+          "n_entreno": 34125,
+          "tstr": 0.6926,
+          "retencion": 0.9192
+        },
+        "casos_control": {
+          "n_entreno": 33805,
+          "tstr": 0.6824,
+          "retencion": 0.9056
+        },
+        "casos_clinicos": {
+          "n_entreno": 2086,
+          "tstr": 0.6749,
+          "retencion": 0.8957
+        }
+      }
+    },
+    "group": {
+      "metrica": "macro_auc",
+      "within_inspire": 0.7673,
+      "por_suborigen": {
+        "cohortes": {
+          "n_entreno": 33643,
+          "tstr": 0.6899,
+          "retencion": 0.8991
+        },
+        "casos_control": {
+          "n_entreno": 31374,
+          "tstr": 0.6746,
+          "retencion": 0.8792
+        },
+        "casos_clinicos": {
+          "n_entreno": 34093,
+          "tstr": 0.6751,
+          "retencion": 0.8798
+        }
+      }
+    },
+    "technique": {
+      "metrica": "macro_auc",
+      "within_inspire": 0.9129,
+      "por_suborigen": {
+        "cohortes": {
+          "n_entreno": 25697,
+          "tstr": 0.8447,
+          "retencion": 0.9253
+        },
+        "casos_control": {
+          "n_entreno": 21953,
+          "tstr": 0.8219,
+          "retencion": 0.9003
+        },
+        "casos_clinicos": {
+          "n_entreno": 24847,
+          "tstr": 0.7746,
+          "retencion": 0.8485
+        }
+      }
+    }
+  },
+  "c2st": {
+    "cohortes": {
+      "auc_cv": 0.9977,
+      "n_por_clase": 45399
+    },
+    "casos_control": {
+      "auc_cv": 0.9983,
+      "n_por_clase": 45453
+    },
+    "casos_clinicos": {
+      "auc_cv": 0.9993,
+      "n_por_clase": 45453
+    }
+  }
+}

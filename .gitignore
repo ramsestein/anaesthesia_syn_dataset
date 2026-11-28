@@ -1,0 +1,29 @@
+# --- Entornos y cachés ---
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- Secretos (NUNCA versionar) ---
+.env
+.anthropic_key
+*.key
+
+# --- Datos de origen: descargas de PubMed/PMC (grandes, no se publican) ---
+/data/
+
+# --- Dataset final: parquet + metadatos (grande, se distribuye aparte) ---
+/dataset/
+
+# --- Intermedios del pipeline: extracciones, sintéticos, fichas, lookups ---
+/salida/
+
+# --- Intermedios de la validación INSPIRE (parquets de preparación) ---
+/results/inspire/prep/
+
+# --- SO / editor ---
+.DS_Store
+Thumbs.db
+*.swp
