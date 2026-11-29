@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--salida", default=None, help="por defecto <dataset>/auditoria_licencias.jsonl")
     args = ap.parse_args()
     ds = args.dataset if os.path.isabs(args.dataset) else os.path.join(RAIZ, args.dataset)
-    out = args.salida or os.path.join(ds, "auditoria_licencias.jsonl")
+    out = args.salida or os.path.join(ds, "license_audit.jsonl")
 
     # manifiesto: pmcid -> metadatos del artículo
     man = {}
@@ -62,17 +62,17 @@ def main():
             red[m.get("redistribuibilidad", "desconocida")] += 1
             f.write(json.dumps({
                 "pmcid": pm,
-                "diseno": m.get("diseno"),
-                "licencia": m.get("licencia"),
-                "licencia_url": m.get("licencia_url"),
-                "redistribuibilidad": m.get("redistribuibilidad"),
-                "titulo": m.get("titulo"),
-                "revista": m.get("revista"),
-                "anio": m.get("anio"),
-                "autores": m.get("autores"),
-                "n_pacientes": len(ids[pm]),
-                "n_reales": reales.get(pm, 0),
-                "n_sinteticos": sint.get(pm, 0),
+                "design": m.get("diseno"),
+                "license": m.get("licencia"),
+                "license_url": m.get("licencia_url"),
+                "redistribution": m.get("redistribuibilidad"),
+                "title": m.get("titulo"),
+                "journal": m.get("revista"),
+                "year": m.get("anio"),
+                "authors": m.get("autores"),
+                "n_patients": len(ids[pm]),
+                "n_real": reales.get(pm, 0),
+                "n_synthetic": sint.get(pm, 0),
                 "patient_ids": ids[pm],
             }, ensure_ascii=False) + "\n")
 
