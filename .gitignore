@@ -14,8 +14,13 @@ __pycache__/
 # --- Datos de origen: descargas de PubMed/PMC (grandes, no se publican) ---
 /data/
 
-# --- Dataset final: parquet + metadatos (grande, se distribuye aparte) ---
+# --- Datasets: parquet + metadatos (grandes, se distribuyen aparte) ---
 /dataset/
+/dataset_permisivo/
+/dataset_nc/
+
+# --- Manifiesto de fuentes (grande, regenerable; el resumen sí se versiona) ---
+/results/fuentes/manifiesto.jsonl
 
 # --- Intermedios del pipeline: extracciones, sintéticos, fichas, lookups ---
 /salida/

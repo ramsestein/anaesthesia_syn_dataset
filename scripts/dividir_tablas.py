@@ -102,9 +102,13 @@ def planificar(cols):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default=os.path.join(RAIZ, "dataset"),
+                    help="carpeta con pacientes.parquet; las tablas van a <dataset>/tablas/")
     ap.add_argument("--dry-run", action="store_true", help="solo imprime el mapeo")
     ap.add_argument("--lote", type=int, default=200_000)
     args = ap.parse_args()
+    SRC = os.path.join(args.dataset, "pacientes.parquet")
+    OUT = os.path.join(args.dataset, "tablas")
 
     pf = pq.ParquetFile(SRC)
     sch = pf.schema_arrow

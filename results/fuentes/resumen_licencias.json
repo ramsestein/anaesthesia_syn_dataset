@@ -1,0 +1,147 @@
+{
+  "n_articulos": 104459,
+  "sin_xml": 0,
+  "licencias": {
+    "TOTAL": {
+      "CC-BY": 55983,
+      "CC-BY-NC-ND": 20853,
+      "CC-BY-NC": 16429,
+      "CC-BY-NC-SA": 8137,
+      "desconocida": 2427,
+      "CC-BY-ND": 253,
+      "open-access": 166,
+      "CC-BY-SA": 106,
+      "CC0": 37,
+      "CC-CC": 30,
+      "covid-19-tdm": 24,
+      "CC-CC-BY-NC-ND": 4,
+      "NIH OGC": 4,
+      "CC-BYNC-ND": 2,
+      "publisher-standard": 2,
+      "us-gov": 1,
+      "PD": 1
+    },
+    "cohortes": {
+      "CC-BY": 36243,
+      "CC-BY-NC-ND": 13144,
+      "CC-BY-NC": 10625,
+      "CC-BY-NC-SA": 4531,
+      "desconocida": 1574,
+      "CC-BY-ND": 162,
+      "open-access": 78,
+      "CC-BY-SA": 58,
+      "CC0": 26,
+      "CC-CC": 12,
+      "covid-19-tdm": 5,
+      "NIH OGC": 3,
+      "CC-CC-BY-NC-ND": 2,
+      "publisher-standard": 1,
+      "CC-BYNC-ND": 1
+    },
+    "rol:sintetico": {
+      "CC-BY": 37586,
+      "CC-BY-NC-ND": 13600,
+      "CC-BY-NC": 11007,
+      "CC-BY-NC-SA": 4613,
+      "desconocida": 1653,
+      "CC-BY-ND": 171,
+      "open-access": 80,
+      "CC-BY-SA": 62,
+      "CC0": 30,
+      "CC-CC": 12,
+      "covid-19-tdm": 5,
+      "CC-CC-BY-NC-ND": 3,
+      "NIH OGC": 3,
+      "publisher-standard": 1,
+      "CC-BYNC-ND": 1
+    },
+    "casos_clinicos": {
+      "CC-BY": 18397,
+      "CC-BY-NC-ND": 7253,
+      "CC-BY-NC": 5422,
+      "CC-BY-NC-SA": 3524,
+      "desconocida": 774,
+      "open-access": 86,
+      "CC-BY-ND": 82,
+      "CC-BY-SA": 44,
+      "covid-19-tdm": 19,
+      "CC-CC": 18,
+      "CC0": 7,
+      "CC-CC-BY-NC-ND": 1,
+      "us-gov": 1,
+      "PD": 1,
+      "CC-BYNC-ND": 1,
+      "NIH OGC": 1,
+      "publisher-standard": 1
+    },
+    "rol:real": {
+      "CC-BY": 18397,
+      "CC-BY-NC-ND": 7253,
+      "CC-BY-NC": 5422,
+      "CC-BY-NC-SA": 3524,
+      "desconocida": 774,
+      "open-access": 86,
+      "CC-BY-ND": 82,
+      "CC-BY-SA": 44,
+      "covid-19-tdm": 19,
+      "CC-CC": 18,
+      "CC0": 7,
+      "CC-CC-BY-NC-ND": 1,
+      "us-gov": 1,
+      "PD": 1,
+      "CC-BYNC-ND": 1,
+      "NIH OGC": 1,
+      "publisher-standard": 1
+    },
+    "casos_control": {
+      "CC-BY": 1343,
+      "CC-BY-NC-ND": 456,
+      "CC-BY-NC": 382,
+      "CC-BY-NC-SA": 82,
+      "desconocida": 79,
+      "CC-BY-ND": 9,
+      "CC-BY-SA": 4,
+      "CC0": 4,
+      "open-access": 2,
+      "CC-CC-BY-NC-ND": 1
+    }
+  },
+  "redistribuibilidad": {
+    "TOTAL": {
+      "permisiva": 56157,
+      "no_comercial": 24566,
+      "sin_derivados": 21112,
+      "desconocida": 2624
+    },
+    "cohortes": {
+      "permisiva": 36339,
+      "no_comercial": 15156,
+      "sin_derivados": 13309,
+      "desconocida": 1661
+    },
+    "rol:sintetico": {
+      "permisiva": 37690,
+      "no_comercial": 15620,
+      "sin_derivados": 13775,
+      "desconocida": 1742
+    },
+    "casos_clinicos": {
+      "permisiva": 18467,
+      "no_comercial": 8946,
+      "sin_derivados": 7337,
+      "desconocida": 882
+    },
+    "rol:real": {
+      "permisiva": 18467,
+      "no_comercial": 8946,
+      "sin_derivados": 7337,
+      "desconocida": 882
+    },
+    "casos_control": {
+      "permisiva": 1351,
+      "sin_derivados": 466,
+      "no_comercial": 464,
+      "desconocida": 81
+    }
+  }
+}

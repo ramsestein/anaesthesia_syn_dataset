@@ -7,18 +7,16 @@ parquet (tipo por columna). No escanea las filas.
 Uso:
   .venv/Scripts/python.exe -I src/generar_readme_norm.py
 """
+import argparse
 import json
 import os
 
 import pyarrow.parquet as pq
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DS = os.path.join(RAIZ, "dataset")
-PARQUET = os.path.join(DS, "pacientes.parquet")
-COB = os.path.join(DS, "cobertura_norm.json")
 
-# Reparto por sub-origen (cifras de generación; suman n_sintetico + n_real).
-DISENOS = {
+# Reparto por sub-origen (fallback si cobertura_norm.json no trae 'por_source_design').
+DISENOS_DEF = {
     "cohortes": 19302208,       # sintéticos desde cohortes
     "casos_control": 649736,    # sintéticos desde casos-control
     "casos_clinicos": 45453,    # reales extraídos de case reports
@@ -45,8 +43,15 @@ def mil(n):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default=os.path.join(RAIZ, "dataset"))
+    args = ap.parse_args()
+    DS = args.dataset
+    PARQUET = os.path.join(DS, "pacientes.parquet")
+    COB = os.path.join(DS, "cobertura_norm.json")
     with open(COB, encoding="utf-8") as f:
         cob = json.load(f)
+    DISENOS = cob.get("por_source_design") or DISENOS_DEF
     sch = pq.ParquetFile(PARQUET).schema_arrow
     tipos = {sch.field(i).name: str(sch.field(i).type) for i in range(len(sch.names))}
     cobertura = cob["cobertura"]  # dict col -> fraccion (ya ordenado desc)
@@ -72,6 +77,9 @@ def main():
     L.append("")
     L.append(f"**{mil(n)} pacientes** · **{len(tipos)} columnas** · formato **Parquet** "
              f"(`pacientes.parquet`).")
+    if cob.get("licencia"):
+        L.append("")
+        L.append(f"Licencia: **{cob['licencia']}** (ver `LICENSE`).")
     L.append("")
     L.append("Base de datos de pacientes quirúrgicos construida a partir de literatura "
              "clínica (case reports, cohortes y estudios caso-control) y ampliada con "
@@ -83,12 +91,11 @@ def main():
     L.append("")
     L.append("| Origen (`source_design`) | Tipo | Pacientes | % |")
     L.append("|---|---|---:|---:|")
-    L.append(f"| `cohortes` | sintético | {mil(DISENOS['cohortes'])} | "
-             f"{pctm(DISENOS['cohortes']/n)} |")
-    L.append(f"| `casos_control` | sintético | {mil(DISENOS['casos_control'])} | "
-             f"{pctm(DISENOS['casos_control']/n)} |")
-    L.append(f"| `casos_clinicos` | **real extraído** | {mil(DISENOS['casos_clinicos'])} | "
-             f"{pctm(DISENOS['casos_clinicos']/n)} |")
+    for d, tipo in [("cohortes", "sintético"), ("casos_control", "sintético"),
+                    ("casos_clinicos", "**real extraído**")]:
+        cnt = DISENOS.get(d, 0)
+        if cnt:
+            L.append(f"| `{d}` | {tipo} | {mil(cnt)} | {pctm(cnt/n)} |")
     L.append(f"| **Total** | | **{mil(n)}** | 100% |")
     L.append("")
     L.append(f"- Reales extraídos (`record_type = real_extraido`): **{mil(nr)}**.")
