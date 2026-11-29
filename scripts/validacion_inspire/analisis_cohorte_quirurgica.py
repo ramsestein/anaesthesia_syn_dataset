@@ -13,6 +13,7 @@ Mide:
 Uso:
   .venv/Scripts/python.exe -I scripts/validacion_inspire/analisis_cohorte_quirurgica.py
 """
+import argparse
 import json
 import os
 import sys
@@ -91,6 +92,14 @@ def c2st_q(real, syn):
 
 
 def main():
+    global PARQUET, BASE
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default=os.path.join(RAIZ, "dataset"))
+    ap.add_argument("--out", default=BASE)
+    args = ap.parse_args()
+    PARQUET = os.path.join(args.dataset, "pacientes.parquet")
+    BASE = args.out
+    os.makedirs(BASE, exist_ok=True)
     real = pd.read_parquet(COHORTE)
     real = real[real["group"].isin(GRUPOS)].reset_index(drop=True)
     print(f"Real (combinada): {len(real):,} | MIMIC {int((real.cohort=='mimic').sum()):,} "

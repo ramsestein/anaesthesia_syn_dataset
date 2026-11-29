@@ -1,0 +1,88 @@
+{
+  "n_real": 211665,
+  "n_sintetico": 164328,
+  "feats": [
+    "age",
+    "bmi",
+    "sex"
+  ],
+  "objetivo": "grupo_quirurgico",
+  "transferencia": {
+    "combinada": {
+      "n_test": 63500,
+      "techo_intra_real": 0.6936,
+      "tstr_sint_a_real": 0.6236,
+      "retencion": 0.8991
+    },
+    "mimic": {
+      "n_test": 53249,
+      "techo_intra_real": 0.7164,
+      "tstr_sint_a_real": 0.6364,
+      "retencion": 0.8883
+    },
+    "eicu": {
+      "n_test": 10251,
+      "techo_intra_real": 0.6266,
+      "tstr_sint_a_real": 0.5686,
+      "retencion": 0.9073
+    }
+  },
+  "c2st": {
+    "auc_cv": 0.7683,
+    "n_por_clase": 164328
+  },
+  "distribucional": {
+    "grupo_prevalencia": {
+      "cardiac": {
+        "real": 0.1092,
+        "sintetico": 0.1436
+      },
+      "thoracic": {
+        "real": 0.04,
+        "sintetico": 0.0437
+      },
+      "vascular": {
+        "real": 0.0794,
+        "sintetico": 0.0172
+      },
+      "neuro": {
+        "real": 0.0861,
+        "sintetico": 0.1065
+      },
+      "ortho": {
+        "real": 0.1327,
+        "sintetico": 0.2044
+      },
+      "general_gi": {
+        "real": 0.2995,
+        "sintetico": 0.2766
+      },
+      "uro_gyn": {
+        "real": 0.1924,
+        "sintetico": 0.149
+      },
+      "ent_head_neck": {
+        "real": 0.0086,
+        "sintetico": 0.0312
+      },
+      "plastic_other": {
+        "real": 0.0521,
+        "sintetico": 0.0277
+      }
+    },
+    "continuas": {
+      "age": {
+        "real_media": 55.84,
+        "sint_media": 56.22
+      },
+      "bmi": {
+        "real_media": 29.14,
+        "sint_media": 26.19
+      }
+    },
+    "sexo_F": {
+      "real": 0.5481,
+      "sintetico": 0.491
+    }
+  }
+}

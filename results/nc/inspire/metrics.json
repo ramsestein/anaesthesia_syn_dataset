@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "n_inspire": 130960,
+    "n_nuevo": 249412
+  },
+  "distribucional": {
+    "continuas": {
+      "age": {
+        "inspire": {
+          "n": 130960,
+          "media": 55.74,
+          "mediana": 60.0,
+          "sd": 16.04
+        },
+        "nuevo": {
+          "n": 225673,
+          "media": 55.06,
+          "mediana": 59.0,
+          "sd": 21.56
+        },
+        "ks_stat": 0.0978,
+        "wasserstein": 4.118
+      },
+      "bmi": {
+        "inspire": {
+          "n": 128872,
+          "media": 23.89,
+          "mediana": 23.78,
+          "sd": 3.81
+        },
+        "nuevo": {
+          "n": 125124,
+          "media": 25.8,
+          "mediana": 25.2,
+          "sd": 5.79
+        },
+        "ks_stat": 0.1995,
+        "wasserstein": 2.077
+      },
+      "asa": {
+        "inspire": {
+          "n": 127355,
+          "media": 1.76,
+          "mediana": 2.0,
+          "sd": 0.63
+        },
+        "nuevo": {
+          "n": 189140,
+          "media": 2.22,
+          "mediana": 2.0,
+          "sd": 0.9
+        },
+        "ks_stat": 0.2745,
+        "wasserstein": 0.4596
+      }
+    },
+    "categoricas": {
+      "sex": {
+        "niveles": [
+          "F",
+          "M"
+        ],
+        "inspire_prop": [
+          0.5576,
+          0.4424
+        ],
+        "nuevo_prop": [
+          0.4855,
+          0.5145
+        ],
+        "tv_distance": 0.072,
+        "js_divergence": 0.0038
+      },
+      "group": {
+        "niveles": [
+          "cardiac",
+          "thoracic",
+          "vascular",
+          "neuro",
+          "ortho",
+          "general_gi",
+          "uro_gyn",
+          "ent_head_neck",
+          "plastic_other",
+          "other"
+        ],
+        "inspire_prop": [
+          0.0179,
+          0.0469,
+          0.0021,
+          0.0777,
+          0.1331,
+          0.2652,
+          0.1922,
+          0.0894,
+          0.1711,
+          0.0045
+        ],
+        "nuevo_prop": [
+          0.1196,
+          0.0396,
+          0.0111,
+          0.1013,
+          0.1751,
+          0.2484,
+          0.1318,
+          0.0336,
+          0.04,
+          0.0995
+        ],
+        "tv_distance": 0.2713,
+        "js_divergence": 0.1202
+      },
+      "technique": {
+        "niveles": [
+          "general",
+          "neuraxial",
+          "regional",
+          "sedation"
+        ],
+        "inspire_prop": [
+          0.7849,
+          0.0992,
+          0.0012,
+          0.1146
+        ],
+        "nuevo_prop": [
+          0.7989,
+          0.0678,
+          0.0163,
+          0.117
+        ],
+        "tv_distance": 0.0315,
+        "js_divergence": 0.0078
+      }
+    }
+  },
+  "c2st": {
+    "n_por_clase": 130960,
+    "auc_cv": 0.9978,
+    "auc_cv_sd": 0.0002,
+    "importancia_permutacion": {
+      "age": 0.1368,
+      "technique": 0.082,
+      "bmi": 0.0451,
+      "group": 0.0127,
+      "sex": 0.0015,
+      "asa": 0.0005
+    }
+  },
+  "transferencia": {
+    "asa_ge3": {
+      "tipo": "bin",
+      "metrica": "auc",
+      "feats": [
+        "age",
+        "bmi",
+        "sex",
+        "group",
+        "technique"
+      ],
+      "n_inspire": 127355,
+      "n_nuevo": 189140,
+      "within_inspire": {
+        "auc": 0.7535
+      },
+      "tstr_sint_a_real": {
+        "auc": 0.6933
+      },
+      "within_nuevo": {
+        "auc": 0.7733
+      },
+      "trts_real_a_sint": {
+        "auc": 0.6813
+      },
+      "gap_transfer_tstr": 0.0602,
+      "retencion_tstr": 0.9201,
+      "prevalencia_inspire": 0.0959,
+      "prevalencia_nuevo": 0.3703
+    },
+    "group": {
+      "tipo": "multi",
+      "metrica": "macro_auc",
+      "feats": [
+        "age",
+        "bmi",
+        "asa",
+        "sex",
+        "technique"
+      ],
+      "n_inspire": 130368,
+      "n_nuevo": 186342,
+      "within_inspire": {
+        "macro_auc": 0.7673,
+        "accuracy": 0.4434,
+        "macro_f1": 0.254
+      },
+      "tstr_sint_a_real": {
+        "macro_auc": 0.7107,
+        "accuracy": 0.3174,
+        "macro_f1": 0.1634
+      },
+      "within_nuevo": {
+        "macro_auc": 0.7819,
+        "accuracy": 0.4365,
+        "macro_f1": 0.2691
+      },
+      "trts_real_a_sint": {
+        "macro_auc": 0.6413,
+        "accuracy": 0.3019,
+        "macro_f1": 0.1856
+      },
+      "gap_transfer_tstr": 0.0566,
+      "retencion_tstr": 0.9262
+    },
+    "technique": {
+      "tipo": "multi",
+      "metrica": "macro_auc",
+      "feats": [
+        "age",
+        "bmi",
+        "asa",
+        "sex",
+        "group"
+      ],
+      "n_inspire": 130960,
+      "n_nuevo": 149617,
+      "within_inspire": {
+        "macro_auc": 0.9129,
+        "accuracy": 0.8555,
+        "macro_f1": 0.5193
+      },
+      "tstr_sint_a_real": {
+        "macro_auc": 0.8542,
+        "accuracy": 0.8341,
+        "macro_f1": 0.4499
+      },
+      "within_nuevo": {
+        "macro_auc": 0.8711,
+        "accuracy": 0.8292,
+        "macro_f1": 0.4286
+      },
+      "trts_real_a_sint": {
+        "macro_auc": 0.7401,
+        "accuracy": 0.803,
+        "macro_f1": 0.3524
+      },
+      "gap_transfer_tstr": 0.0587,
+      "retencion_tstr": 0.9357
+    }
+  }
+}

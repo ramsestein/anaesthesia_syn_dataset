@@ -27,6 +27,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
+import argparse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PREP = os.path.join(RAIZ, "results", "inspire", "prep")
@@ -328,9 +329,16 @@ def informe(dist, c2, trans, meta):
 
 
 def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--inspire", default=os.path.join(PREP, "inspire.parquet"))
+    ap.add_argument("--nuevo", default=os.path.join(PREP, "nuevo.parquet"))
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+    OUT = args.out
     os.makedirs(OUT, exist_ok=True)
-    ins = pd.read_parquet(os.path.join(PREP, "inspire.parquet"))
-    nue = pd.read_parquet(os.path.join(PREP, "nuevo.parquet"))
+    ins = pd.read_parquet(args.inspire)
+    nue = pd.read_parquet(args.nuevo)
     meta = {"n_inspire": len(ins), "n_nuevo": len(nue)}
     print("Distribucional...", flush=True)
     dist = distribucional(ins, nue)

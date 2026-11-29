@@ -148,11 +148,11 @@ def cargar_inspire():
                                         "age", "sex", "bmi", "asa", "group", "technique"])
 
 
-def cargar_nuevo(n_objetivo, seed=7):
+def cargar_nuevo(n_objetivo, seed=7, parquet=PARQUET_NUEVO):
     cols = ["demografia.edad_anios", "demografia.sexo", "demografia.imc",
             "demografia.peso_kg", "demografia.talla_cm", "estado_clinico.asa",
             "cirugia.especialidad", "anestesia.tecnica", "record_type", "source_design"]
-    pf = pq.ParquetFile(PARQUET_NUEVO)
+    pf = pq.ParquetFile(parquet)
     total = pf.metadata.num_rows
     p = min(1.0, n_objetivo / total)
     rng = np.random.default_rng(seed)
@@ -194,19 +194,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-nuevo", type=int, default=250000, help="tamaño aprox. de la muestra del dataset nuevo")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--nuevo-parquet", default=PARQUET_NUEVO, help="parquet del que muestrear el dataset nuevo")
+    ap.add_argument("--prep", default=PREP, help="carpeta de salida (inspire.parquet / nuevo.parquet)")
+    ap.add_argument("--skip-inspire", action="store_true", help="no reconstruir inspire.parquet (reutilizar)")
     args = ap.parse_args()
-    os.makedirs(PREP, exist_ok=True)
+    os.makedirs(args.prep, exist_ok=True)
 
-    print("Cargando INSPIRE...", flush=True)
-    ins = cargar_inspire()
-    resumen(ins, "INSPIRE")
-    ins.to_parquet(os.path.join(PREP, "inspire.parquet"), index=False)
+    if not args.skip_inspire:
+        print("Cargando INSPIRE...", flush=True)
+        ins = cargar_inspire()
+        resumen(ins, "INSPIRE")
+        ins.to_parquet(os.path.join(args.prep, "inspire.parquet"), index=False)
 
-    print(f"\nMuestreando dataset nuevo (~{args.n_nuevo})...", flush=True)
-    nue = cargar_nuevo(args.n_nuevo, args.seed)
+    print(f"\nMuestreando dataset nuevo (~{args.n_nuevo}) de {args.nuevo_parquet}...", flush=True)
+    nue = cargar_nuevo(args.n_nuevo, args.seed, args.nuevo_parquet)
     resumen(nue, "NUEVO (sintético+real)")
-    nue.to_parquet(os.path.join(PREP, "nuevo.parquet"), index=False)
-    print("\nPrep escrito en", PREP, flush=True)
+    nue.to_parquet(os.path.join(args.prep, "nuevo.parquet"), index=False)
+    print("\nPrep escrito en", args.prep, flush=True)
 
 
 if __name__ == "__main__":

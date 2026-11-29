@@ -18,6 +18,7 @@ __pycache__/
 /dataset/
 /dataset_permisivo/
 /dataset_nc/
+/dataset_juntos/
 
 # --- Manifiesto de fuentes (grande, regenerable; el resumen sí se versiona) ---
 /results/fuentes/manifiesto.jsonl
@@ -25,9 +26,8 @@ __pycache__/
 # --- Intermedios del pipeline: extracciones, sintéticos, fichas, lookups ---
 /salida/
 
-# --- Intermedios de validación (parquets de preparación de cada cohorte) ---
-/results/inspire/prep/
-/results/cohorte_quirurgica/prep/
+# --- Intermedios de validación (parquets de preparación, cualquier cohorte/config) ---
+results/**/prep/
 
 # --- SO / editor ---
 .DS_Store
