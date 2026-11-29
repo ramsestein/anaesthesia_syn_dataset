@@ -101,7 +101,7 @@ Todas las etapas respetan `esquema/paciente.schema.json` y las reglas de
   (`extra.*`) + `variables_extra_json` (bolsa original íntegra).
 - Detalle en [docs/cobertura.md](docs/cobertura.md) y en `dataset/cobertura_norm.json`.
 
-## Utilidad (validación por transferencia INSPIRE)
+## Utilidad (validación por transferencia)
 
 Un modelo entrenado **solo** con el dataset sintético predice la cohorte real
 **INSPIRE** reteniendo **~92%** del techo intra-INSPIRE en las tres tareas
@@ -110,6 +110,14 @@ difieren (otra población y case-mix), pero las **relaciones clínicas transfier
 el dataset sirve para aprender relaciones reales, no es un clon distribucional.
 Informe completo en [results/inspire/INFORME.md](results/inspire/INFORME.md) y el
 desglose por sub-origen en [results/inspire/INFORME_suborigen.md](results/inspire/INFORME_suborigen.md).
+
+Como validación externa adicional se repitió la prueba contra una **cohorte quirúrgica
+combinada** (pacientes quirúrgicos de **MIMIC-IV + eICU**, 211.665 en total). Al ser
+bases de UCI sin ASA ni técnica anestésica, el objetivo transferible es el grupo
+quirúrgico a partir de edad/sexo/IMC: el modelo entrenado solo en sintético retiene
+**~90%** del techo intra-real en los dos sistemas (MIMIC 89%, eICU 90%), consistente con
+INSPIRE y en otra geografía. Informe en
+[results/cohorte_quirurgica/INFORME.md](results/cohorte_quirurgica/INFORME.md).
 
 ## Pruebas
 

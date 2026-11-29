@@ -20,8 +20,9 @@ __pycache__/
 # --- Intermedios del pipeline: extracciones, sintéticos, fichas, lookups ---
 /salida/
 
-# --- Intermedios de la validación INSPIRE (parquets de preparación) ---
+# --- Intermedios de validación (parquets de preparación de cada cohorte) ---
 /results/inspire/prep/
+/results/cohorte_quirurgica/prep/
 
 # --- SO / editor ---
 .DS_Store
