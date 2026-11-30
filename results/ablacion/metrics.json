@@ -1,0 +1,17 @@
+{
+  "objetivo": "asa_ge3",
+  "metrica": "auc",
+  "n_normal": 180142,
+  "n_ablada": 180142,
+  "correlaciones_abladas": [
+    "edad–ASA",
+    "IMC–ASA"
+  ],
+  "techo_inspire": 0.7535,
+  "tstr_normal": 0.6944,
+  "tstr_ablada": 0.7023,
+  "retencion_azar_normal": 0.7669,
+  "retencion_azar_ablada": 0.798,
+  "caida_auc_por_ablacion": -0.0079,
+  "caida_retencion_azar": -0.0311
+}

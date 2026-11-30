@@ -1,0 +1,49 @@
+{
+  "min_n_por_estudio": 30,
+  "n_estudios_evaluados": 57626,
+  "edad_error_media_en_sd": {
+    "n_estudios": 52547,
+    "mediana": 0.0535,
+    "p90": 0.1789,
+    "media": 0.0818
+  },
+  "edad_ratio_sd": {
+    "n_estudios": 52433,
+    "mediana": 0.965,
+    "p90": 1.0401,
+    "media": 0.948
+  },
+  "imc_error_media_en_sd": {
+    "n_estudios": 29914,
+    "mediana": 0.0498,
+    "p90": 0.1656,
+    "media": 0.079
+  },
+  "imc_ratio_sd": {
+    "n_estudios": 29884,
+    "mediana": 0.9812,
+    "p90": 1.0541,
+    "media": 0.9729
+  },
+  "asa_tv": {
+    "n_estudios": 44671,
+    "mediana": 0.0342,
+    "p90": 0.0947,
+    "media": 0.0443
+  },
+  "sexo_error_abs": {
+    "n_estudios": 56801,
+    "mediana": 0.0195,
+    "p90": 0.0755,
+    "media": 0.0304
+  },
+  "binarias_error_abs_medio": {
+    "n_estudios": 45517,
+    "mediana": 0.015,
+    "p90": 0.0417,
+    "media": 0.0191
+  },
+  "corr_edad_declarado_empirico": 0.9975,
+  "corr_imc_declarado_empirico": 0.9814,
+  "corr_prevalencias_declarado_empirico": 0.9881
+}

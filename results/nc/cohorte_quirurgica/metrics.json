@@ -1,6 +1,7 @@
 {
   "n_real": 211665,
   "n_sintetico": 165842,
+  "n_reales_baseline": 8620,
   "feats": [
     "age",
     "bmi",
@@ -12,23 +13,35 @@
       "n_test": 63500,
       "techo_intra_real": 0.6936,
       "tstr_sint_a_real": 0.6198,
-      "retencion": 0.8936
+      "baseline_solo_reales": 0.5756,
+      "retencion": 0.8936,
+      "retencion_azar_tstr": 0.6188,
+      "retencion_azar_baseline": 0.3905,
+      "contribucion_sintetica_azar": 0.2283
     },
     "mimic": {
       "n_test": 53249,
       "techo_intra_real": 0.7164,
       "tstr_sint_a_real": 0.629,
-      "retencion": 0.878
+      "baseline_solo_reales": 0.5891,
+      "retencion": 0.878,
+      "retencion_azar_tstr": 0.5961,
+      "retencion_azar_baseline": 0.4118,
+      "contribucion_sintetica_azar": 0.1843
     },
     "eicu": {
       "n_test": 10251,
       "techo_intra_real": 0.6266,
       "tstr_sint_a_real": 0.563,
-      "retencion": 0.8984
+      "baseline_solo_reales": 0.5405,
+      "retencion": 0.8984,
+      "retencion_azar_tstr": 0.4974,
+      "retencion_azar_baseline": 0.3201,
+      "contribucion_sintetica_azar": 0.1773
     }
   },
   "c2st": {
-    "auc_cv": 0.7859,
+    "auc_cv": 0.7828,
     "n_por_clase": 165842
   },
   "distribucional": {

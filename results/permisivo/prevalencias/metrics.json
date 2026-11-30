@@ -1,0 +1,127 @@
+{
+  "base": "dataset_permisivo",
+  "n_variables_extra": 202,
+  "min_celda": 50,
+  "n_sinteticos_por_grupo": {
+    "cardiac": 1149610,
+    "thoracic": 348759,
+    "vascular": 149015,
+    "neuro": 829427,
+    "ortho": 1693768,
+    "general_gi": 2238648,
+    "uro_gyn": 1199091,
+    "ent_head_neck": 244457,
+    "plastic_other": 193036,
+    "other": 2956870
+  },
+  "plausibilidad": {
+    "top_k": 3,
+    "cumplidos": 8,
+    "total": 9,
+    "detalle": [
+      {
+        "grupo": "cardiac",
+        "variable": "extra.cardiopatia_isquemica",
+        "prevalencia": 0.369,
+        "rank": 1,
+        "de": 10,
+        "top": 0.369,
+        "cumple": true
+      },
+      {
+        "grupo": "cardiac",
+        "variable": "extra.insuf_cardiaca",
+        "prevalencia": 0.2029,
+        "rank": 1,
+        "de": 10,
+        "top": 0.2029,
+        "cumple": true
+      },
+      {
+        "grupo": "cardiac",
+        "variable": "extra.hipertension",
+        "prevalencia": 0.5669,
+        "rank": 2,
+        "de": 10,
+        "top": 0.6497,
+        "cumple": true
+      },
+      {
+        "grupo": "vascular",
+        "variable": "extra.tabaquismo",
+        "prevalencia": 0.3969,
+        "rank": 2,
+        "de": 10,
+        "top": 0.4209,
+        "cumple": true
+      },
+      {
+        "grupo": "vascular",
+        "variable": "extra.diabetes_mellitus",
+        "prevalencia": 0.2914,
+        "rank": 1,
+        "de": 10,
+        "top": 0.2914,
+        "cumple": true
+      },
+      {
+        "grupo": "thoracic",
+        "variable": "extra.epoc",
+        "prevalencia": 0.1563,
+        "rank": 1,
+        "de": 10,
+        "top": 0.1563,
+        "cumple": true
+      },
+      {
+        "grupo": "thoracic",
+        "variable": "extra.tabaquismo",
+        "prevalencia": 0.4209,
+        "rank": 1,
+        "de": 10,
+        "top": 0.4209,
+        "cumple": true
+      },
+      {
+        "grupo": "uro_gyn",
+        "variable": "extra.cancer",
+        "prevalencia": 0.1493,
+        "rank": 5,
+        "de": 10,
+        "top": 0.3091,
+        "cumple": false
+      },
+      {
+        "grupo": "general_gi",
+        "variable": "extra.obesidad",
+        "prevalencia": 0.1859,
+        "rank": 3,
+        "de": 10,
+        "top": 0.2148,
+        "cumple": true
+      }
+    ]
+  },
+  "top_comorbilidades_media": {
+    "extra.raza_blanca": 0.6912,
+    "extra.cirugia_electiva": 0.6752,
+    "extra.surfactante": 0.6634,
+    "extra.ingreso_hospitalario": 0.5978,
+    "extra.parto_vaginal": 0.5934,
+    "extra.antibioticos": 0.593,
+    "extra.cirugia_abierta": 0.561,
+    "extra.cirugia": 0.5496,
+    "extra.anestesia_general": 0.5392,
+    "extra.cirugia_ambulatoria": 0.5269,
+    "extra.polifarmacia": 0.5077,
+    "extra.drenaje": 0.5016,
+    "extra.cirugia_mayor": 0.4931,
+    "extra.fractura_intertrocanterica": 0.4734,
+    "extra.nuliparidad": 0.4705,
+    "extra.dolor_preoperatorio": 0.4647,
+    "extra.nulipara": 0.4529,
+    "extra.fractura_cuello_femoral": 0.4375,
+    "extra.opioides": 0.4133,
+    "extra.anestesia_raquidea": 0.4058
+  }
+}

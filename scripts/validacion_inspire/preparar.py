@@ -139,45 +139,64 @@ def cargar_inspire():
             sx = sx if sx in ("M", "F") else None
             asa = _f(row.get("asa"), 1, 5)
             filas.append((
-                "inspire", "inspire", None,
+                "inspire", "inspire", None, None,
                 age, sx, bmi_de(row.get("weight"), row.get("height")),
                 asa, grupo_inspire(row.get("department"), row.get("icd10_pcs")),
                 tecnica_inspire(row.get("antype")),
             ))
-    return pd.DataFrame(filas, columns=["cohort", "record_type", "source_design",
+    return pd.DataFrame(filas, columns=["cohort", "record_type", "source_design", "study",
                                         "age", "sex", "bmi", "asa", "group", "technique"])
+
+
+_COLS_NUEVO = ["demografia.edad_anios", "demografia.sexo", "demografia.imc",
+               "demografia.peso_kg", "demografia.talla_cm", "estado_clinico.asa",
+               "cirugia.especialidad", "anestesia.tecnica", "record_type", "source_design",
+               "source_study_id", "source_pmcid"]
+_COLS_OUT = ["cohort", "record_type", "source_design", "study",
+             "age", "sex", "bmi", "asa", "group", "technique"]
+
+
+def _fila(d, i):
+    """Construye la fila harmonizada del paciente i del batch d."""
+    sx = d["demografia.sexo"][i]
+    sx = sx if sx in ("M", "F") else None
+    imc = _f(d["demografia.imc"][i], 8, 90)
+    if np.isnan(imc):
+        imc = bmi_de(d["demografia.peso_kg"][i], d["demografia.talla_cm"][i])
+    asa = _f(d["estado_clinico.asa"][i], 1, 5)
+    # clave de estudio para la partición por estudio (evita fuga de casi-duplicados
+    # del mismo artículo). Sintéticos: study_id de la ficha; reales: el pmcid.
+    estudio = d["source_study_id"][i] or d["source_pmcid"][i] or f"row_{i}"
+    return ("nuevo", d["record_type"][i], d["source_design"][i], estudio,
+            _f(d["demografia.edad_anios"][i], 0, 120), sx, imc, asa,
+            grupo_sintetico(d["cirugia.especialidad"][i]),
+            tecnica_sintetica(d["anestesia.tecnica"][i]))
 
 
 def cargar_nuevo(n_objetivo, seed=7, parquet=PARQUET_NUEVO):
-    cols = ["demografia.edad_anios", "demografia.sexo", "demografia.imc",
-            "demografia.peso_kg", "demografia.talla_cm", "estado_clinico.asa",
-            "cirugia.especialidad", "anestesia.tecnica", "record_type", "source_design"]
     pf = pq.ParquetFile(parquet)
-    total = pf.metadata.num_rows
-    p = min(1.0, n_objetivo / total)
+    p = min(1.0, n_objetivo / pf.metadata.num_rows)
     rng = np.random.default_rng(seed)
     filas = []
-    for b in pf.iter_batches(batch_size=200000, columns=cols):
+    for b in pf.iter_batches(batch_size=200000, columns=_COLS_NUEVO):
         d = b.to_pydict()
-        m = len(d["record_type"])
-        keep = rng.random(m) < p
-        for i in range(m):
-            if not keep[i]:
-                continue
-            sx = d["demografia.sexo"][i]
-            sx = sx if sx in ("M", "F") else None
-            imc = _f(d["demografia.imc"][i], 8, 90)
-            if np.isnan(imc):
-                imc = bmi_de(d["demografia.peso_kg"][i], d["demografia.talla_cm"][i])
-            asa = _f(d["estado_clinico.asa"][i], 1, 5)
-            filas.append((
-                "nuevo", d["record_type"][i], d["source_design"][i],
-                _f(d["demografia.edad_anios"][i], 0, 120), sx, imc, asa,
-                grupo_sintetico(d["cirugia.especialidad"][i]),
-                tecnica_sintetica(d["anestesia.tecnica"][i]),
-            ))
-    return pd.DataFrame(filas, columns=["cohort", "record_type", "source_design",
-                                        "age", "sex", "bmi", "asa", "group", "technique"])
+        keep = rng.random(len(d["record_type"])) < p
+        filas += [_fila(d, i) for i in range(len(keep)) if keep[i]]
+    return pd.DataFrame(filas, columns=_COLS_OUT)
+
+
+def cargar_reales(parquet=PARQUET_NUEVO):
+    """TODOS los pacientes reales extraídos (case reports) de la base, harmonizados.
+
+    Es el conjunto para el brazo BASELINE (entrenar solo con casos reales), que debe
+    usar todos los reales de la base, no los pocos que caen en el muestreo aleatorio."""
+    pf = pq.ParquetFile(parquet)
+    filas = []
+    for b in pf.iter_batches(batch_size=200000, columns=_COLS_NUEVO):
+        d = b.to_pydict()
+        filas += [_fila(d, i) for i in range(len(d["record_type"]))
+                  if d["record_type"][i] == "real_extraido"]
+    return pd.DataFrame(filas, columns=_COLS_OUT)
 
 
 def resumen(df, nombre):
@@ -210,6 +229,11 @@ def main():
     nue = cargar_nuevo(args.n_nuevo, args.seed, args.nuevo_parquet)
     resumen(nue, "NUEVO (sintético+real)")
     nue.to_parquet(os.path.join(args.prep, "nuevo.parquet"), index=False)
+
+    print("\nCargando TODOS los casos reales (baseline)...", flush=True)
+    reales = cargar_reales(args.nuevo_parquet)
+    resumen(reales, "REALES (casos clínicos extraídos)")
+    reales.to_parquet(os.path.join(args.prep, "reales.parquet"), index=False)
     print("\nPrep escrito en", args.prep, flush=True)
 
 

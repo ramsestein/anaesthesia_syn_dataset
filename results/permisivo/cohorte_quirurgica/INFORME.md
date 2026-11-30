@@ -6,13 +6,15 @@ Las bases son de UCI y **no traen ASA ni técnica anestésica**, así que el esp
 
 ## TSTR — grupo quirúrgico (macro-AUC)
 
-| Conjunto | n test | Techo intra-real | TSTR (sintético→real) | Retención |
-|---|---:|---:|---:|---:|
-| combinada | 63.500 | 0.6936 | 0.6253 | 90% |
-| mimic | 53.249 | 0.7164 | 0.6387 | 89% |
-| eicu | 10.251 | 0.6266 | 0.5707 | 91% |
+Baseline (solo casos clínicos reales): n=17.275. Retención sobre el azar = (AUC−0.5)/(techo−0.5); contribución sintética = retención(TSTR) − retención(baseline). Partición del C2ST por estudio.
 
-**C2ST** (edad, IMC, sexo, grupo): AUC = 0.7647 (0,5 = indistinguible, 1 = separable).
+| Conjunto | n test | Techo | Baseline (reales) | TSTR (sint+real) | Ret. azar base | Ret. azar TSTR | Contrib. sint. |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| combinada | 63.500 | 0.6936 | 0.6109 | 0.6253 | 57% | 65% | 7% |
+| mimic | 53.249 | 0.7164 | 0.6295 | 0.6387 | 60% | 64% | 4% |
+| eicu | 10.251 | 0.6266 | 0.559 | 0.5707 | 47% | 56% | 9% |
+
+**C2ST** (edad, IMC, sexo, grupo; partición por estudio): AUC = 0.7631 (0,5 = indistinguible, 1 = separable).
 
 ## Prevalencia de grupos (real vs sintético)
 

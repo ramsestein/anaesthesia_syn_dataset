@@ -1,7 +1,8 @@
 {
   "meta": {
     "n_inspire": 130960,
-    "n_nuevo": 249412
+    "n_nuevo": 249412,
+    "n_reales": 11300
   },
   "distribucional": {
     "continuas": {
@@ -137,14 +138,15 @@
   },
   "c2st": {
     "n_por_clase": 130960,
-    "auc_cv": 0.9978,
-    "auc_cv_sd": 0.0002,
+    "auc_cv": 0.9982,
+    "auc_cv_sd": 0.0001,
+    "particion": "por estudio (StratifiedGroupKFold)",
     "importancia_permutacion": {
-      "age": 0.1368,
-      "technique": 0.082,
-      "bmi": 0.0451,
-      "group": 0.0127,
-      "sex": 0.0015,
+      "age": 0.1338,
+      "technique": 0.087,
+      "bmi": 0.0459,
+      "group": 0.0129,
+      "sex": 0.0013,
       "asa": 0.0005
     }
   },
@@ -161,20 +163,28 @@
       ],
       "n_inspire": 127355,
       "n_nuevo": 189140,
+      "n_reales_baseline": 571,
+      "n_estudios_nuevo": 11325,
       "within_inspire": {
         "auc": 0.7535
       },
       "tstr_sint_a_real": {
-        "auc": 0.6933
+        "auc": 0.696
+      },
+      "baseline_solo_reales": {
+        "auc": 0.6252
       },
       "within_nuevo": {
-        "auc": 0.7733
+        "auc": 0.759
       },
       "trts_real_a_sint": {
-        "auc": 0.6813
+        "auc": 0.6762
       },
-      "gap_transfer_tstr": 0.0602,
-      "retencion_tstr": 0.9201,
+      "gap_transfer_tstr": 0.0575,
+      "retencion_tstr": 0.9237,
+      "retencion_azar_tstr": 0.7732,
+      "retencion_azar_baseline": 0.4939,
+      "contribucion_sintetica_azar": 0.2793,
       "prevalencia_inspire": 0.0959,
       "prevalencia_nuevo": 0.3703
     },
@@ -190,28 +200,38 @@
       ],
       "n_inspire": 130368,
       "n_nuevo": 186342,
+      "n_reales_baseline": 8620,
+      "n_estudios_nuevo": 11806,
       "within_inspire": {
         "macro_auc": 0.7673,
         "accuracy": 0.4434,
         "macro_f1": 0.254
       },
       "tstr_sint_a_real": {
-        "macro_auc": 0.7107,
-        "accuracy": 0.3174,
-        "macro_f1": 0.1634
+        "macro_auc": 0.7091,
+        "accuracy": 0.3182,
+        "macro_f1": 0.162
+      },
+      "baseline_solo_reales": {
+        "macro_auc": 0.6142,
+        "accuracy": 0.2195,
+        "macro_f1": 0.1369
       },
       "within_nuevo": {
-        "macro_auc": 0.7819,
-        "accuracy": 0.4365,
-        "macro_f1": 0.2691
+        "macro_auc": 0.7362,
+        "accuracy": 0.4144,
+        "macro_f1": 0.2424
       },
       "trts_real_a_sint": {
-        "macro_auc": 0.6413,
-        "accuracy": 0.3019,
-        "macro_f1": 0.1856
+        "macro_auc": 0.6303,
+        "accuracy": 0.3113,
+        "macro_f1": 0.1943
       },
-      "gap_transfer_tstr": 0.0566,
-      "retencion_tstr": 0.9262
+      "gap_transfer_tstr": 0.0582,
+      "retencion_tstr": 0.9241,
+      "retencion_azar_tstr": 0.7823,
+      "retencion_azar_baseline": 0.4272,
+      "contribucion_sintetica_azar": 0.3551
     },
     "technique": {
       "tipo": "multi",
@@ -225,28 +245,38 @@
       ],
       "n_inspire": 130960,
       "n_nuevo": 149617,
+      "n_reales_baseline": 6803,
+      "n_estudios_nuevo": 10513,
       "within_inspire": {
         "macro_auc": 0.9129,
         "accuracy": 0.8555,
         "macro_f1": 0.5193
       },
       "tstr_sint_a_real": {
-        "macro_auc": 0.8542,
-        "accuracy": 0.8341,
-        "macro_f1": 0.4499
+        "macro_auc": 0.8526,
+        "accuracy": 0.8327,
+        "macro_f1": 0.4463
+      },
+      "baseline_solo_reales": {
+        "macro_auc": 0.6971,
+        "accuracy": 0.7589,
+        "macro_f1": 0.2725
       },
       "within_nuevo": {
-        "macro_auc": 0.8711,
-        "accuracy": 0.8292,
-        "macro_f1": 0.4286
+        "macro_auc": 0.8211,
+        "accuracy": 0.8114,
+        "macro_f1": 0.3953
       },
       "trts_real_a_sint": {
-        "macro_auc": 0.7401,
-        "accuracy": 0.803,
-        "macro_f1": 0.3524
+        "macro_auc": 0.7553,
+        "accuracy": 0.8018,
+        "macro_f1": 0.3481
       },
-      "gap_transfer_tstr": 0.0587,
-      "retencion_tstr": 0.9357
+      "gap_transfer_tstr": 0.0603,
+      "retencion_tstr": 0.9339,
+      "retencion_azar_tstr": 0.854,
+      "retencion_azar_baseline": 0.4774,
+      "contribucion_sintetica_azar": 0.3766
     }
   }
 }

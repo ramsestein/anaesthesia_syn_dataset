@@ -1,0 +1,310 @@
+{
+  "base": "dataset_nc",
+  "n_reales_escaneados": 11300,
+  "n_caracteres_texto": 5355581,
+  "edad_ge_90": 48,
+  "detectores": {
+    "email": {
+      "coincidencias": 0,
+      "campos": {},
+      "ejemplos_enmascarados": []
+    },
+    "url": {
+      "coincidencias": 0,
+      "campos": {},
+      "ejemplos_enmascarados": []
+    },
+    "telefono": {
+      "coincidencias": 213,
+      "campos": {
+        "intra_postop.eventos_intraop": 17,
+        "estado_clinico.comorbilidades_texto_libre": 12,
+        "variables_extra_json.fc_intraop_lpm": 10,
+        "variables_extra_json.pas_intraop_mmhg": 7,
+        "variables_extra_json.creatinina_umol_l": 5,
+        "variables_extra_json.act_objetivo_s": 4,
+        "variables_extra_json.periodo_estudio": 4,
+        "variables_extra_json.pas_intraop_rango_mmhg": 4,
+        "anestesia.farmacos.unidad": 4,
+        "variables_extra_json.tiempo_cirugia_min": 3,
+        "variables_extra_json.flujo_co2_ml_min_rango": 3,
+        "variables_extra_json.volumen_corriente_ml": 3,
+        "variables_extra_json.fc_postop_lpm": 2,
+        "variables_extra_json.anticoagulacion_intraop": 2,
+        "variables_extra_json.volumen_drenaje_ml": 2,
+        "variables_extra_json.presion_arterial_intraop_mmhg": 2,
+        "variables_extra_json.perdida_hematica_rango_ml": 2,
+        "variables_extra_json.presion_arterial_sistolica_intraop_mmhg": 2,
+        "variables_extra_json.lavado_volumen_ml": 2,
+        "cirugia.procedimiento": 2,
+        "variables_extra_json.acto_objetivo_s": 2,
+        "variables_extra_json.flexion_rodilla_post_quadricepsplasty_grados": 1,
+        "variables_extra_json.dosis_remifentanilo_total_rango_ug": 1,
+        "variables_extra_json.grosor_cap_um": 1,
+        "variables_extra_json.drenaje_ptcd_ml_dia": 1,
+        "variables_extra_json.pef_variacion_diurna_l_min": 1,
+        "variables_extra_json.tipo_bloqueo": 1,
+        "variables_extra_json.act_ecmo_s": 1,
+        "variables_extra_json.ventana_inclusion_anios": 1,
+        "variables_extra_json.pas_postextubacion_mmhg": 1,
+        "variables_extra_json.pas_postop_mmhg": 1,
+        "variables_extra_json.gasto_drenaje_gastrico_ml_dia": 1,
+        "variables_extra_json.act_intraop_rango_s": 1,
+        "variables_extra_json.linea_demarcacion_um": 1,
+        "variables_extra_json.pas_intraop_pre_clipaje_mmhg": 1,
+        "variables_extra_json.fc_pacing_rapido_lpm": 1,
+        "variables_extra_json.fc_1h_lpm": 1,
+        "variables_extra_json.tratamiento_endovascular": 1,
+        "variables_extra_json.tecnica_tumescente": 1,
+        "variables_extra_json.presion_sistolica_objetivo_mmhg": 1,
+        "variables_extra_json.presion_sistolica_vasoespasmo_mmhg": 1,
+        "variables_extra_json.fetal_fc_lpm": 1,
+        "variables_extra_json.leucocitos_linfocitosis_por_ul": 1,
+        "variables_extra_json.grosor_macular_central_um": 1,
+        "variables_extra_json.frecuencia_cardiaca_fetal_lpm": 1,
+        "variables_extra_json.extension_subluxacion_grados": 1,
+        "variables_extra_json.act_objetivo_stent_s": 1,
+        "variables_extra_json.act_objetivo_cea_s": 1,
+        "variables_extra_json.pas_intraop_objetivo_mmhg": 1,
+        "variables_extra_json.tlc_rango_mm3": 1,
+        "variables_extra_json.presion_linea_arterial_mmhg": 1,
+        "variables_extra_json.drenaje_pleural_ml_dia": 1,
+        "variables_extra_json.tmt_b_preoperatorio_s": 1,
+        "variables_extra_json.pas_extremidad_superior_intraop_rango_mmhg": 1,
+        "variables_extra_json.pad_extremidad_superior_intraop_rango_mmhg": 1,
+        "variables_extra_json.tratamiento_hidratacion": 1,
+        "variables_extra_json.estimulacion_tcem": 1,
+        "variables_extra_json.pas_preinduccion_mmhg": 1,
+        "variables_extra_json.tidal_volume_ventilacion_ml": 1,
+        "variables_extra_json.ventilacion_mecanica": 1,
+        "variables_extra_json.creatinina_umol_l_habitual": 1,
+        "variables_extra_json.sodio_meq_l": 1,
+        "variables_extra_json.rvs_intraop_dyn_s_cm5": 1,
+        "variables_extra_json.trail_making_b_s": 1,
+        "variables_extra_json.tmt_b_s": 1,
+        "variables_extra_json.horovitz_pao2_fio2": 1,
+        "variables_extra_json.glucosa_postprandial_mg_dl": 1,
+        "variables_extra_json.heparina_objetivo_act_s": 1,
+        "variables_extra_json.pa_sistolica_rango_mmhg": 1,
+        "variables_extra_json.gasto_liquido_cefalorraquideo_ml_dia": 1,
+        "variables_extra_json.rpm_ecmo": 1,
+        "variables_extra_json.frecuencia_marcapasos_lpm": 1,
+        "variables_extra_json.tas_intraop_mmhg": 1,
+        "variables_extra_json.pas_rango_intraop_mmhg": 1,
+        "variables_extra_json.esteroides_preop": 1,
+        "variables_extra_json.taquicardia_lpm": 1,
+        "variables_extra_json.presion_arterial_hospital": 1,
+        "variables_extra_json.anticoagulacion_activated_clotting_time_s": 1,
+        "variables_extra_json.potencia_laser_rango_mw": 1,
+        "variables_extra_json.edema_corneal_preop_um": 1,
+        "variables_extra_json.anchura_pulso_us": 1,
+        "variables_extra_json.glucosa_intraop_mg_dl": 1,
+        "variables_extra_json.duracion_operacion_rango_min": 1,
+        "variables_extra_json.pas_postinduccion_mmhg": 1,
+        "variables_extra_json.presion_sistolica_intraop_mmhg": 1,
+        "variables_extra_json.fc_postop_rango_lpm": 1,
+        "variables_extra_json.tas_objetivo_mmhg": 1,
+        "variables_extra_json.fc_fetal_lpm_inicial": 1,
+        "variables_extra_json.volumen_corriente_postrotura_ml": 1,
+        "variables_extra_json.fc_uci_lpm": 1,
+        "variables_extra_json.pas_uci_mmhg": 1,
+        "variables_extra_json.fc_basal_lpm": 1,
+        "variables_extra_json.proteina_c_reactiva_mg_l": 1,
+        "variables_extra_json.tension_sistolica_intraop_mmhg": 1,
+        "variables_extra_json.urodinamia_capacidad_vesical_ml": 1,
+        "variables_extra_json.fc_intraop_rango_lpm": 1,
+        "variables_extra_json.glucemia_ayunas_mg_dl": 1,
+        "variables_extra_json.esmolol_infusion_mg_h": 1,
+        "variables_extra_json.glucosa_mg_dl": 1,
+        "variables_extra_json.sodio_objetivo_meq_l": 1,
+        "variables_extra_json.sodio_meq_l_rango": 1,
+        "variables_extra_json.cloro_meq_l_rango": 1,
+        "variables_extra_json.glucosa_intraop_mg_dl_rango": 1,
+        "variables_extra_json.residuo_vesical_ml": 1,
+        "variables_extra_json.glucemia_intraop_rango_mg_dl": 1,
+        "variables_extra_json.sodio_postop_mmol_l": 1,
+        "variables_extra_json.presion_arterial_sistolica_rango": 1,
+        "variables_extra_json.tratamiento_tae": 1,
+        "variables_extra_json.fc_control_lpm_objetivo": 1,
+        "variables_extra_json.diuresis_postop_ml_dia": 1,
+        "variables_extra_json.periodo_reclutamiento": 1,
+        "variables_extra_json.fc_fetal_lpm": 1,
+        "variables_extra_json.periodo_inclusion": 1,
+        "variables_extra_json.via_aerea_sangrado_endotraqueal_ml": 1,
+        "variables_extra_json.frecuencia_fetal_basal_lpm": 1,
+        "variables_extra_json.opioides_previos_mme_dia": 1,
+        "variables_extra_json.hemorragia_masiva_ml": 1,
+        "variables_extra_json.mutacion_genetica": 1,
+        "variables_extra_json.carga_total_mc": 1,
+        "variables_extra_json.diabetes_gestacional_glucemia_mg_dl": 1,
+        "variables_extra_json.glucemia_intraop_mg_dl": 1,
+        "variables_extra_json.volumen_corriente_ml_rango": 1,
+        "variables_extra_json.glicemia_objetivo_mg_dl": 1,
+        "variables_extra_json.anticoagulacion": 1,
+        "variables_extra_json.ventilacion_volumen_corriente_ml": 1,
+        "variables_extra_json.tourniquet_presion_mmhg": 1,
+        "variables_extra_json.gasometria_po2_mmhg": 1,
+        "variables_extra_json.vt_postoperatorio_ml": 1,
+        "intra_postop.complicaciones": 1,
+        "variables_extra_json.presion_arterial_preop_sistolica_mmhg": 1,
+        "variables_extra_json.tipo_shunt": 1,
+        "variables_extra_json.fc_postbloqueo_lpm": 1,
+        "variables_extra_json.pas_postbloqueo_mmhg": 1,
+        "variables_extra_json.testosterona_tratamiento_ng_dl": 1,
+        "variables_extra_json.tomografia_hu_cuerpo_extrano": 1,
+        "variables_extra_json.tc_hu_in_vitro": 1,
+        "variables_extra_json.estudio_diseno": 1,
+        "variables_extra_json.ldh_referencia_u_l": 1,
+        "variables_extra_json.tratamiento_hidroxiurea_mg": 1,
+        "variables_extra_json.ACT_objetivo_cpb_s": 1
+      },
+      "ejemplos_enmascarados": [
+        {
+          "campo": "variables_extra_json.flexion_rodilla_post_quadricepsplasty_grados",
+          "fragmento_enmascarado": "<TELEFONO>"
+        },
+        {
+          "campo": "variables_extra_json.dosis_remifentanilo_total_rango_ug",
+          "fragmento_enmascarado": "<TELEFONO>"
+        },
+        {
+          "campo": "variables_extra_json.grosor_cap_um",
+          "fragmento_enmascarado": "<TELEFONO>"
+        },
+        {
+          "campo": "variables_extra_json.drenaje_ptcd_ml_dia",
+          "fragmento_enmascarado": "<TELEFONO>"
+        },
+        {
+          "campo": "variables_extra_json.pef_variacion_diurna_l_min",
+          "fragmento_enmascarado": "<TELEFONO>"
+        },
+        {
+          "campo": "variables_extra_json.tipo_bloqueo",
+          "fragmento_enmascarado": "…echo (múltiples sesiones <TELEFONO>)"
+        }
+      ]
+    },
+    "fecha_completa": {
+      "coincidencias": 55,
+      "campos": {
+        "cirugia.procedimiento": 13,
+        "estado_clinico.comorbilidades_texto_libre": 3,
+        "variables_extra_json.dolor_eva_basal_nrs": 3,
+        "intra_postop.eventos_intraop": 3,
+        "variables_extra_json.dolor_eva_postop_primera_analgesia": 2,
+        "variables_extra_json.dolor_nrs_basal": 2,
+        "variables_extra_json.presion_arteria_pulmonar_mmhg": 1,
+        "variables_extra_json.escala_dolor_episodio_max": 1,
+        "variables_extra_json.rom_tobillo_dorsoplantar": 1,
+        "variables_extra_json.pa_extremidad_inferior_intraop_rango_mmhg": 1,
+        "variables_extra_json.evolucion_respuesta_neuromodulacion": 1,
+        "variables_extra_json.intensidad_cefalea_eva_previa": 1,
+        "variables_extra_json.marcadores_pulmonares_pap_intraop_mmhg": 1,
+        "variables_extra_json.dolor_nrs_tras_slc_crónica": 1,
+        "variables_extra_json.pa_intraop_rango_mmhg": 1,
+        "variables_extra_json.eva_previo_tratamiento": 1,
+        "variables_extra_json.eva_tras_bloqueo_esplacnico": 1,
+        "variables_extra_json.eva_tras_prueba_scs": 1,
+        "variables_extra_json.fecha_ingreso": 1,
+        "variables_extra_json.vas_dolor_radicular_basal": 1,
+        "variables_extra_json.vas_lumbar_postprocedimiento": 1,
+        "variables_extra_json.dolor_nrs_postop_inicial": 1,
+        "variables_extra_json.niebla_mental_eva": 1,
+        "variables_extra_json.dolor_basal_eva_previo": 1,
+        "variables_extra_json.dolor_eva_pico": 1,
+        "variables_extra_json.escala_dolor_inicial_eva": 1,
+        "variables_extra_json.escala_dolor_postop_eva": 1,
+        "variables_extra_json.nrs_pacu": 1,
+        "variables_extra_json.nrs_2h": 1,
+        "variables_extra_json.nrs_8h": 1,
+        "variables_extra_json.mitosis_hpf": 1,
+        "variables_extra_json.cefalea_nrs_actual": 1,
+        "variables_extra_json.dolor_nrs_postop_1anio": 1,
+        "variables_extra_json.tratamiento_anticoagulante": 1,
+        "variables_extra_json.dolor_nrs_seguimiento_1_mes": 1
+      },
+      "ejemplos_enmascarados": [
+        {
+          "campo": "variables_extra_json.presion_arteria_pulmonar_mmhg",
+          "fragmento_enmascarado": "<FECHA_COMPLETA>"
+        },
+        {
+          "campo": "variables_extra_json.escala_dolor_episodio_max",
+          "fragmento_enmascarado": "<FECHA_COMPLETA>"
+        },
+        {
+          "campo": "estado_clinico.comorbilidades_texto_libre",
+          "fragmento_enmascarado": "…kg/min; PA preoperatoria <FECHA_COMPLETA>/52 mmHg"
+        },
+        {
+          "campo": "variables_extra_json.rom_tobillo_dorsoplantar",
+          "fragmento_enmascarado": "<FECHA_COMPLETA>°"
+        },
+        {
+          "campo": "cirugia.procedimiento",
+          "fragmento_enmascarado": "…perior y reconstrucción (<FECHA_COMPLETA>); posteriormente ablació…"
+        },
+        {
+          "campo": "cirugia.procedimiento",
+          "fragmento_enmascarado": "…on stent Lifetech Ankura <FECHA_COMPLETA> mm"
+        }
+      ]
+    },
+    "id_largo": {
+      "coincidencias": 48,
+      "campos": {
+        "anestesia.farmacos.unidad": 19,
+        "cirugia.procedimiento": 5,
+        "variables_extra_json.epinefrina_concentracion": 3,
+        "variables_extra_json.tipo_bloqueo": 2,
+        "variables_extra_json.dosis_urokinasa_ui_dia": 2,
+        "variables_extra_json.concentracion_epinefrina": 2,
+        "variables_extra_json.adrenalina_concentracion": 2,
+        "variables_extra_json.anestesia_local": 2,
+        "variables_extra_json.anestesia_local_adrenalina": 1,
+        "variables_extra_json.concentracion_anestesico": 1,
+        "variables_extra_json.anestesico_local_concentracion": 1,
+        "variables_extra_json.anestesia_infiltrativa": 1,
+        "variables_extra_json.epinefrina_dilucion": 1,
+        "variables_extra_json.beta_hcg_mui_ml": 1,
+        "variables_extra_json.anestesia_local_concentracion": 1,
+        "variables_extra_json.lidocaina_epinefrina": 1,
+        "variables_extra_json.tratamiento_trombolitico": 1,
+        "variables_extra_json.adrenalina_infiltracion": 1,
+        "variables_extra_json.titulo_anticuerpos_estriados": 1
+      },
+      "ejemplos_enmascarados": [
+        {
+          "campo": "anestesia.farmacos.unidad",
+          "fragmento_enmascarado": "…(1 cc, con epinefrina 1:<ID_LARGO>)"
+        },
+        {
+          "campo": "variables_extra_json.anestesia_local_adrenalina",
+          "fragmento_enmascarado": "…docaina con adrenalina 1:<ID_LARGO>"
+        },
+        {
+          "campo": "anestesia.farmacos.unidad",
+          "fragmento_enmascarado": "…L al 2% con adrenalina 1:<ID_LARGO> (test dose)"
+        },
+        {
+          "campo": "variables_extra_json.concentracion_anestesico",
+          "fragmento_enmascarado": "2% con epinefrina 1:<ID_LARGO>"
+        },
+        {
+          "campo": "variables_extra_json.tipo_bloqueo",
+          "fragmento_enmascarado": "…ocaina_2pct_epinefrina_1:<ID_LARGO>"
+        },
+        {
+          "campo": "variables_extra_json.epinefrina_concentracion",
+          "fragmento_enmascarado": "1:<ID_LARGO>-1:<ID_LARGO>"
+        }
+      ]
+    },
+    "nombre_con_titulo": {
+      "coincidencias": 0,
+      "campos": {},
+      "ejemplos_enmascarados": []
+    }
+  }
+}

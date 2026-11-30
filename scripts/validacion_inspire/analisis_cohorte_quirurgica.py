@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
-from sklearn.model_selection import StratifiedKFold, train_test_split
+from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 from sklearn.metrics import roc_auc_score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +44,8 @@ SEED = A.SEED
 
 def muestrear_sintetico(n_obj=220000, seed=7):
     cols = ["demografia.edad_anios", "demografia.sexo", "demografia.imc",
-            "demografia.peso_kg", "demografia.talla_cm", "cirugia.especialidad"]
+            "demografia.peso_kg", "demografia.talla_cm", "cirugia.especialidad",
+            "source_study_id", "source_pmcid"]
     pf = pq.ParquetFile(PARQUET)
     rng = np.random.default_rng(seed)
     p = min(1.0, n_obj / pf.metadata.num_rows * 1.1)
@@ -59,33 +60,35 @@ def muestrear_sintetico(n_obj=220000, seed=7):
             imc = P._f(d["demografia.imc"][i], 8, 90)
             if np.isnan(imc):
                 imc = P.bmi_de(d["demografia.peso_kg"][i], d["demografia.talla_cm"][i])
+            estudio = d["source_study_id"][i] or d["source_pmcid"][i] or f"row_{i}"
             filas.append((P._f(d["demografia.edad_anios"][i], 0, 120), sx, imc,
-                          P.grupo_sintetico(d["cirugia.especialidad"][i])))
+                          P.grupo_sintetico(d["cirugia.especialidad"][i]), estudio))
         if len(filas) >= n_obj:
             break
-    return pd.DataFrame(filas, columns=["age", "sex", "bmi", "group"])
+    return pd.DataFrame(filas, columns=["age", "sex", "bmi", "group", "study"])
 
 
-def tstr_grupo(syn, real_tr, real_te):
-    """Macro-AUC del grupo: entrenado en `train` y evaluado en `real_te`."""
-    def entrena_eval(train):
-        d = train[train["group"].isin(GRUPOS)]
-        m = A.hgb().fit(A.make_X(d, FEATS), np.asarray(d["group"], dtype=object))
-        te = real_te[real_te["group"].isin(GRUPOS)]
-        proba = A.proba_alineada(m, A.make_X(te, FEATS), GRUPOS)
-        return A.macro_auc(np.asarray(te["group"], dtype=object), proba, GRUPOS)
-    return entrena_eval(syn), entrena_eval(real_tr)   # (tstr, techo)
+def macroauc_grupo(train, test):
+    """Macro-AUC del grupo quirúrgico: entrenado en `train`, evaluado en `test`."""
+    d = train[train["group"].isin(GRUPOS)]
+    m = A.hgb().fit(A.make_X(d, FEATS), np.asarray(d["group"], dtype=object))
+    te = test[test["group"].isin(GRUPOS)]
+    proba = A.proba_alineada(m, A.make_X(te, FEATS), GRUPOS)
+    return A.macro_auc(np.asarray(te["group"], dtype=object), proba, GRUPOS)
 
 
 def c2st_q(real, syn):
     n = min(len(real), len(syn))
     rng = np.random.default_rng(SEED)
-    a = real.iloc[rng.permutation(len(real))[:n]]
-    b = syn.iloc[rng.permutation(len(syn))[:n]]
+    a = real.iloc[rng.permutation(len(real))[:n]].reset_index(drop=True)
+    b = syn.iloc[rng.permutation(len(syn))[:n]].reset_index(drop=True)
     X = A.make_X(pd.concat([a, b], ignore_index=True), C2ST_FEATS)
     y = np.r_[np.zeros(n), np.ones(n)]
+    # partición por estudio en el lado sintético (cada fila real es su propio grupo)
+    groups = np.concatenate([np.array([f"__r{i}" for i in range(n)], dtype=object),
+                             A._grupos(b)])
     aucs = []
-    for tr, te in StratifiedKFold(5, shuffle=True, random_state=SEED).split(X, y):
+    for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=SEED).split(X, y, groups):
         m = A.hgb().fit(X.iloc[tr], y[tr])
         aucs.append(roc_auc_score(y[te], m.predict_proba(X.iloc[te])[:, 1]))
     return round(float(np.mean(aucs)), 4), int(n)
@@ -95,6 +98,9 @@ def main():
     global PARQUET, BASE
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=os.path.join(RAIZ, "dataset"))
+    ap.add_argument("--reales", default=None,
+                    help="reales.parquet (casos clínicos) para el brazo baseline; "
+                         "por defecto results/<base>/inspire/prep/reales.parquet")
     ap.add_argument("--out", default=BASE)
     args = ap.parse_args()
     PARQUET = os.path.join(args.dataset, "pacientes.parquet")
@@ -108,9 +114,21 @@ def main():
     syn = syn[syn["group"].isin(GRUPOS)].reset_index(drop=True)
     print(f"Sintético muestreado (grupo en GRUPOS): {len(syn):,}", flush=True)
 
-    res = {"n_real": len(real), "n_sintetico": len(syn), "feats": FEATS, "objetivo": "grupo_quirurgico"}
+    # casos clínicos reales (baseline item 5): todos los reales de la base.
+    # Se reutiliza el reales.parquet generado por preparar.py para esa misma base.
+    reales = None
+    if args.reales and os.path.exists(args.reales):
+        reales = pd.read_parquet(args.reales)
+        reales = reales[reales["group"].isin(GRUPOS)].reset_index(drop=True)
+        print(f"Casos reales (baseline): {len(reales):,}  <- {args.reales}", flush=True)
+    else:
+        print(f"AVISO: sin reales.parquet ({args.reales}); baseline omitido", flush=True)
 
-    # --- TSTR por conjunto (combinada, mimic, eicu) con el MISMO sintético ---
+    res = {"n_real": len(real), "n_sintetico": len(syn),
+           "n_reales_baseline": int(len(reales)) if reales is not None else 0,
+           "feats": FEATS, "objetivo": "grupo_quirurgico"}
+
+    # --- TSTR + baseline por conjunto (combinada, mimic, eicu) con el MISMO sintético ---
     tr_idx, te_idx = train_test_split(np.arange(len(real)), test_size=0.3,
                                       random_state=SEED, stratify=real["group"])
     real_tr, real_te = real.iloc[tr_idx], real.iloc[te_idx]
@@ -119,14 +137,25 @@ def main():
                        ("mimic", real_te[real_te.cohort == "mimic"]),
                        ("eicu", real_te[real_te.cohort == "eicu"])]:
         tr = real_tr if nombre == "combinada" else real_tr[real_tr.cohort == nombre]
-        tstr, techo = tstr_grupo(syn, tr, te)
-        res["transferencia"][nombre] = {
+        techo = macroauc_grupo(tr, te)
+        tstr = macroauc_grupo(syn, te)
+        base = macroauc_grupo(reales, te) if (reales is not None and len(reales) >= 50) else None
+        den = techo - 0.5
+        entry = {
             "n_test": int(len(te)), "techo_intra_real": round(techo, 4),
             "tstr_sint_a_real": round(tstr, 4),
+            "baseline_solo_reales": round(base, 4) if base is not None else None,
             "retencion": round(tstr / techo, 4) if techo else None,
+            "retencion_azar_tstr": round((tstr - 0.5) / den, 4) if den > 0 else None,
+            "retencion_azar_baseline": round((base - 0.5) / den, 4) if (base is not None and den > 0) else None,
         }
-        print(f"  {nombre:10s} techo={techo:.4f} TSTR={tstr:.4f} "
-              f"ret={tstr/techo*100:.0f}%", flush=True)
+        if base is not None and den > 0:
+            entry["contribucion_sintetica_azar"] = round((tstr - base) / den, 4)
+        res["transferencia"][nombre] = entry
+        print(f"  {nombre:10s} techo={techo:.4f} baseline={base if base is None else round(base,4)} "
+              f"TSTR={tstr:.4f} | ret_azar base={entry['retencion_azar_baseline']} "
+              f"tstr={entry['retencion_azar_tstr']} contrib={entry.get('contribucion_sintetica_azar')}",
+              flush=True)
 
     # --- C2ST ---
     auc, npc = c2st_q(real, syn)
@@ -174,13 +203,21 @@ def main():
          "(9 clases). Se selecciona solo a los pacientes quirúrgicos de cada base (MIMIC por "
          "`services`, eICU por `admissionDx` operatorio) y se agrupan.\n",
          "## TSTR — grupo quirúrgico (macro-AUC)\n",
-         "| Conjunto | n test | Techo intra-real | TSTR (sintético→real) | Retención |\n"
-         "|---|---:|---:|---:|---:|"]
+         f"Baseline (solo casos clínicos reales): n={mil(res['n_reales_baseline'])}. "
+         "Retención sobre el azar = (AUC−0.5)/(techo−0.5); contribución sintética = "
+         "retención(TSTR) − retención(baseline). Partición del C2ST por estudio.\n",
+         "| Conjunto | n test | Techo | Baseline (reales) | TSTR (sint+real) | Ret. azar base | Ret. azar TSTR | Contrib. sint. |\n"
+         "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    def _p(v):
+        return "—" if v is None else f"{v*100:.0f}%"
+    def _v(v):
+        return "—" if v is None else f"{v}"
     for n in ["combinada", "mimic", "eicu"]:
         r = t[n]
-        L.append(f"| {n} | {r['n_test']:,} | {r['techo_intra_real']} | {r['tstr_sint_a_real']} | "
-                 f"{r['retencion']*100:.0f}% |".replace(",", "."))
-    L.append(f"\n**C2ST** (edad, IMC, sexo, grupo): AUC = {res['c2st']['auc_cv']} "
+        L.append(f"| {n} | {r['n_test']:,} | {r['techo_intra_real']} | {_v(r['baseline_solo_reales'])} | "
+                 f"{r['tstr_sint_a_real']} | {_p(r.get('retencion_azar_baseline'))} | "
+                 f"{_p(r.get('retencion_azar_tstr'))} | {_p(r.get('contribucion_sintetica_azar'))} |".replace(",", "."))
+    L.append(f"\n**C2ST** (edad, IMC, sexo, grupo; partición por estudio): AUC = {res['c2st']['auc_cv']} "
              "(0,5 = indistinguible, 1 = separable).\n")
     L.append("## Prevalencia de grupos (real vs sintético)\n")
     L.append("| Grupo | Real | Sintético |\n|---|---:|---:|")
