@@ -1,0 +1,766 @@
+{
+  "B": 2000,
+  "inspire": {
+    "asa_ge3": {
+      "n_test": 38207,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.7535,
+            "lo": 0.7447,
+            "hi": 0.7617
+          }
+        },
+        "tstr_permissive": {
+          "auc": {
+            "est": 0.6937,
+            "lo": 0.6844,
+            "hi": 0.7031
+          },
+          "retention": {
+            "est": 0.7642,
+            "lo": 0.7378,
+            "hi": 0.7909
+          }
+        },
+        "baseline_permissive": {
+          "auc": {
+            "est": 0.6799,
+            "lo": 0.6703,
+            "hi": 0.6894
+          },
+          "retention": {
+            "est": 0.7095,
+            "lo": 0.6801,
+            "hi": 0.7378
+          }
+        },
+        "tstr_nc": {
+          "auc": {
+            "est": 0.696,
+            "lo": 0.6868,
+            "hi": 0.7051
+          },
+          "retention": {
+            "est": 0.7732,
+            "lo": 0.7477,
+            "hi": 0.7996
+          }
+        },
+        "baseline_nc": {
+          "auc": {
+            "est": 0.6252,
+            "lo": 0.6156,
+            "hi": 0.6341
+          },
+          "retention": {
+            "est": 0.4937,
+            "lo": 0.4593,
+            "hi": 0.5271
+          }
+        },
+        "tstr_combined": {
+          "auc": {
+            "est": 0.6945,
+            "lo": 0.6854,
+            "hi": 0.7037
+          },
+          "retention": {
+            "est": 0.7674,
+            "lo": 0.7421,
+            "hi": 0.794
+          }
+        },
+        "baseline_combined": {
+          "auc": {
+            "est": 0.674,
+            "lo": 0.6642,
+            "hi": 0.6831
+          },
+          "retention": {
+            "est": 0.6863,
+            "lo": 0.655,
+            "hi": 0.7162
+          }
+        }
+      },
+      "contribution": {
+        "permissive": {
+          "est": 0.0546,
+          "lo": 0.0192,
+          "hi": 0.0907
+        },
+        "nc": {
+          "est": 0.2795,
+          "lo": 0.243,
+          "hi": 0.3172
+        },
+        "combined": {
+          "est": 0.0811,
+          "lo": 0.0465,
+          "hi": 0.1195
+        }
+      }
+    },
+    "group": {
+      "n_test": 39111,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.7673,
+            "lo": 0.7616,
+            "hi": 0.7731
+          }
+        },
+        "tstr_permissive": {
+          "auc": {
+            "est": 0.6972,
+            "lo": 0.6917,
+            "hi": 0.7031
+          },
+          "retention": {
+            "est": 0.7378,
+            "lo": 0.7193,
+            "hi": 0.7558
+          }
+        },
+        "baseline_permissive": {
+          "auc": {
+            "est": 0.6471,
+            "lo": 0.6404,
+            "hi": 0.6537
+          },
+          "retention": {
+            "est": 0.5504,
+            "lo": 0.529,
+            "hi": 0.5708
+          }
+        },
+        "tstr_nc": {
+          "auc": {
+            "est": 0.7091,
+            "lo": 0.703,
+            "hi": 0.715
+          },
+          "retention": {
+            "est": 0.782,
+            "lo": 0.7627,
+            "hi": 0.801
+          }
+        },
+        "baseline_nc": {
+          "auc": {
+            "est": 0.6142,
+            "lo": 0.6069,
+            "hi": 0.6221
+          },
+          "retention": {
+            "est": 0.4272,
+            "lo": 0.4015,
+            "hi": 0.4533
+          }
+        },
+        "tstr_combined": {
+          "auc": {
+            "est": 0.7046,
+            "lo": 0.6989,
+            "hi": 0.7103
+          },
+          "retention": {
+            "est": 0.7653,
+            "lo": 0.7475,
+            "hi": 0.7833
+          }
+        },
+        "baseline_combined": {
+          "auc": {
+            "est": 0.6592,
+            "lo": 0.6523,
+            "hi": 0.6658
+          },
+          "retention": {
+            "est": 0.5956,
+            "lo": 0.5752,
+            "hi": 0.6158
+          }
+        }
+      },
+      "contribution": {
+        "permissive": {
+          "est": 0.1874,
+          "lo": 0.1629,
+          "hi": 0.2131
+        },
+        "nc": {
+          "est": 0.3548,
+          "lo": 0.3258,
+          "hi": 0.3836
+        },
+        "combined": {
+          "est": 0.1697,
+          "lo": 0.1467,
+          "hi": 0.1936
+        }
+      }
+    },
+    "technique": {
+      "n_test": 39288,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.9129,
+            "lo": 0.9035,
+            "hi": 0.9215
+          }
+        },
+        "tstr_permissive": {
+          "auc": {
+            "est": 0.8501,
+            "lo": 0.833,
+            "hi": 0.8665
+          },
+          "retention": {
+            "est": 0.8479,
+            "lo": 0.8108,
+            "hi": 0.8807
+          }
+        },
+        "baseline_permissive": {
+          "auc": {
+            "est": 0.7721,
+            "lo": 0.7513,
+            "hi": 0.7897
+          },
+          "retention": {
+            "est": 0.6589,
+            "lo": 0.6166,
+            "hi": 0.6978
+          }
+        },
+        "tstr_nc": {
+          "auc": {
+            "est": 0.8526,
+            "lo": 0.8343,
+            "hi": 0.8697
+          },
+          "retention": {
+            "est": 0.8539,
+            "lo": 0.8118,
+            "hi": 0.89
+          }
+        },
+        "baseline_nc": {
+          "auc": {
+            "est": 0.6971,
+            "lo": 0.6803,
+            "hi": 0.7123
+          },
+          "retention": {
+            "est": 0.4774,
+            "lo": 0.4386,
+            "hi": 0.5116
+          }
+        },
+        "tstr_combined": {
+          "auc": {
+            "est": 0.852,
+            "lo": 0.8337,
+            "hi": 0.8685
+          },
+          "retention": {
+            "est": 0.8524,
+            "lo": 0.8124,
+            "hi": 0.8873
+          }
+        },
+        "baseline_combined": {
+          "auc": {
+            "est": 0.7761,
+            "lo": 0.7566,
+            "hi": 0.7934
+          },
+          "retention": {
+            "est": 0.6686,
+            "lo": 0.6269,
+            "hi": 0.7052
+          }
+        }
+      },
+      "contribution": {
+        "permissive": {
+          "est": 0.189,
+          "lo": 0.1634,
+          "hi": 0.2176
+        },
+        "nc": {
+          "est": 0.3765,
+          "lo": 0.3475,
+          "hi": 0.4066
+        },
+        "combined": {
+          "est": 0.1838,
+          "lo": 0.1573,
+          "hi": 0.2114
+        }
+      }
+    }
+  },
+  "icu": {
+    "mimic": {
+      "n_test": 53249,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.7164,
+            "lo": 0.7122,
+            "hi": 0.7205
+          }
+        },
+        "inspire": {
+          "auc": {
+            "est": 0.5978,
+            "lo": 0.5936,
+            "hi": 0.602
+          },
+          "retention": {
+            "est": 0.4521,
+            "lo": 0.4326,
+            "hi": 0.4701
+          }
+        },
+        "synthetic_permissive": {
+          "auc": {
+            "est": 0.6391,
+            "lo": 0.6351,
+            "hi": 0.6433
+          },
+          "retention": {
+            "est": 0.6429,
+            "lo": 0.6232,
+            "hi": 0.6631
+          }
+        },
+        "real_cases_permissive": {
+          "auc": {
+            "est": 0.6295,
+            "lo": 0.6254,
+            "hi": 0.6339
+          },
+          "retention": {
+            "est": 0.5985,
+            "lo": 0.5798,
+            "hi": 0.6191
+          }
+        },
+        "synthetic_nc": {
+          "auc": {
+            "est": 0.6319,
+            "lo": 0.628,
+            "hi": 0.6362
+          },
+          "retention": {
+            "est": 0.6098,
+            "lo": 0.591,
+            "hi": 0.6296
+          }
+        },
+        "real_cases_nc": {
+          "auc": {
+            "est": 0.5891,
+            "lo": 0.585,
+            "hi": 0.5934
+          },
+          "retention": {
+            "est": 0.4118,
+            "lo": 0.3927,
+            "hi": 0.4318
+          }
+        },
+        "synthetic_combined": {
+          "auc": {
+            "est": 0.6357,
+            "lo": 0.6315,
+            "hi": 0.6399
+          },
+          "retention": {
+            "est": 0.6271,
+            "lo": 0.6074,
+            "hi": 0.6476
+          }
+        },
+        "real_cases_combined": {
+          "auc": {
+            "est": 0.6346,
+            "lo": 0.6307,
+            "hi": 0.6388
+          },
+          "retention": {
+            "est": 0.6223,
+            "lo": 0.604,
+            "hi": 0.6417
+          }
+        },
+        "other_icu": {
+          "auc": {
+            "est": 0.604,
+            "lo": 0.6,
+            "hi": 0.6082
+          },
+          "retention": {
+            "est": 0.4806,
+            "lo": 0.4598,
+            "hi": 0.5029
+          }
+        }
+      },
+      "synthetic_minus_real": {
+        "permissive": {
+          "vs_inspire": {
+            "est": 0.1909,
+            "lo": 0.1713,
+            "hi": 0.2108
+          },
+          "vs_real_cases": {
+            "est": 0.0444,
+            "lo": 0.0273,
+            "hi": 0.0612
+          },
+          "vs_other_icu": {
+            "est": 0.1624,
+            "lo": 0.1395,
+            "hi": 0.185
+          }
+        },
+        "nc": {
+          "vs_inspire": {
+            "est": 0.1577,
+            "lo": 0.1397,
+            "hi": 0.1759
+          },
+          "vs_real_cases": {
+            "est": 0.198,
+            "lo": 0.1773,
+            "hi": 0.2172
+          },
+          "vs_other_icu": {
+            "est": 0.1292,
+            "lo": 0.1057,
+            "hi": 0.1544
+          }
+        },
+        "combined": {
+          "vs_inspire": {
+            "est": 0.175,
+            "lo": 0.1561,
+            "hi": 0.1947
+          },
+          "vs_real_cases": {
+            "est": 0.0048,
+            "lo": -0.0113,
+            "hi": 0.0216
+          },
+          "vs_other_icu": {
+            "est": 0.1465,
+            "lo": 0.1233,
+            "hi": 0.17
+          }
+        }
+      }
+    },
+    "eicu": {
+      "n_test": 10251,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.6266,
+            "lo": 0.6155,
+            "hi": 0.6375
+          }
+        },
+        "inspire": {
+          "auc": {
+            "est": 0.5506,
+            "lo": 0.5396,
+            "hi": 0.562
+          },
+          "retention": {
+            "est": 0.3993,
+            "lo": 0.3052,
+            "hi": 0.5005
+          }
+        },
+        "synthetic_permissive": {
+          "auc": {
+            "est": 0.5689,
+            "lo": 0.5552,
+            "hi": 0.5828
+          },
+          "retention": {
+            "est": 0.5444,
+            "lo": 0.4263,
+            "hi": 0.6644
+          }
+        },
+        "real_cases_permissive": {
+          "auc": {
+            "est": 0.559,
+            "lo": 0.5484,
+            "hi": 0.57
+          },
+          "retention": {
+            "est": 0.466,
+            "lo": 0.3735,
+            "hi": 0.561
+          }
+        },
+        "synthetic_nc": {
+          "auc": {
+            "est": 0.5676,
+            "lo": 0.5538,
+            "hi": 0.5811
+          },
+          "retention": {
+            "est": 0.5334,
+            "lo": 0.4186,
+            "hi": 0.6509
+          }
+        },
+        "real_cases_nc": {
+          "auc": {
+            "est": 0.5405,
+            "lo": 0.5271,
+            "hi": 0.5536
+          },
+          "retention": {
+            "est": 0.3201,
+            "lo": 0.2133,
+            "hi": 0.4212
+          }
+        },
+        "synthetic_combined": {
+          "auc": {
+            "est": 0.5713,
+            "lo": 0.5571,
+            "hi": 0.5852
+          },
+          "retention": {
+            "est": 0.5627,
+            "lo": 0.4413,
+            "hi": 0.683
+          }
+        },
+        "real_cases_combined": {
+          "auc": {
+            "est": 0.5617,
+            "lo": 0.5508,
+            "hi": 0.5738
+          },
+          "retention": {
+            "est": 0.4876,
+            "lo": 0.3963,
+            "hi": 0.5879
+          }
+        },
+        "other_icu": {
+          "auc": {
+            "est": 0.5597,
+            "lo": 0.549,
+            "hi": 0.5711
+          },
+          "retention": {
+            "est": 0.4714,
+            "lo": 0.3791,
+            "hi": 0.5767
+          }
+        }
+      },
+      "synthetic_minus_real": {
+        "permissive": {
+          "vs_inspire": {
+            "est": 0.1451,
+            "lo": 0.0575,
+            "hi": 0.228
+          },
+          "vs_real_cases": {
+            "est": 0.0784,
+            "lo": -0.01,
+            "hi": 0.1635
+          },
+          "vs_other_icu": {
+            "est": 0.073,
+            "lo": -0.0306,
+            "hi": 0.1731
+          }
+        },
+        "nc": {
+          "vs_inspire": {
+            "est": 0.1342,
+            "lo": 0.0491,
+            "hi": 0.2111
+          },
+          "vs_real_cases": {
+            "est": 0.2134,
+            "lo": 0.0855,
+            "hi": 0.3461
+          },
+          "vs_other_icu": {
+            "est": 0.062,
+            "lo": -0.0516,
+            "hi": 0.1585
+          }
+        },
+        "combined": {
+          "vs_inspire": {
+            "est": 0.1634,
+            "lo": 0.0782,
+            "hi": 0.241
+          },
+          "vs_real_cases": {
+            "est": 0.0751,
+            "lo": -0.0254,
+            "hi": 0.17
+          },
+          "vs_other_icu": {
+            "est": 0.0913,
+            "lo": -0.0174,
+            "hi": 0.1882
+          }
+        }
+      }
+    },
+    "icu_combined": {
+      "n_test": 63500,
+      "arms": {
+        "ceiling": {
+          "auc": {
+            "est": 0.6936,
+            "lo": 0.6901,
+            "hi": 0.6973
+          }
+        },
+        "inspire": {
+          "auc": {
+            "est": 0.6133,
+            "lo": 0.6097,
+            "hi": 0.6167
+          },
+          "retention": {
+            "est": 0.585,
+            "lo": 0.5675,
+            "hi": 0.6021
+          }
+        },
+        "synthetic_permissive": {
+          "auc": {
+            "est": 0.6253,
+            "lo": 0.6218,
+            "hi": 0.629
+          },
+          "retention": {
+            "est": 0.6474,
+            "lo": 0.6295,
+            "hi": 0.6667
+          }
+        },
+        "real_cases_permissive": {
+          "auc": {
+            "est": 0.6109,
+            "lo": 0.6074,
+            "hi": 0.6144
+          },
+          "retention": {
+            "est": 0.5726,
+            "lo": 0.5547,
+            "hi": 0.5911
+          }
+        },
+        "synthetic_nc": {
+          "auc": {
+            "est": 0.6238,
+            "lo": 0.6202,
+            "hi": 0.6274
+          },
+          "retention": {
+            "est": 0.6395,
+            "lo": 0.6214,
+            "hi": 0.6575
+          }
+        },
+        "real_cases_nc": {
+          "auc": {
+            "est": 0.5756,
+            "lo": 0.5718,
+            "hi": 0.5793
+          },
+          "retention": {
+            "est": 0.3905,
+            "lo": 0.3711,
+            "hi": 0.4103
+          }
+        },
+        "synthetic_combined": {
+          "auc": {
+            "est": 0.6237,
+            "lo": 0.6202,
+            "hi": 0.6272
+          },
+          "retention": {
+            "est": 0.6388,
+            "lo": 0.6205,
+            "hi": 0.6575
+          }
+        },
+        "real_cases_combined": {
+          "auc": {
+            "est": 0.6163,
+            "lo": 0.6126,
+            "hi": 0.62
+          },
+          "retention": {
+            "est": 0.6006,
+            "lo": 0.5827,
+            "hi": 0.6195
+          }
+        }
+      },
+      "synthetic_minus_real": {
+        "permissive": {
+          "vs_inspire": {
+            "est": 0.0624,
+            "lo": 0.0444,
+            "hi": 0.0816
+          },
+          "vs_real_cases": {
+            "est": 0.0748,
+            "lo": 0.0582,
+            "hi": 0.0916
+          }
+        },
+        "nc": {
+          "vs_inspire": {
+            "est": 0.0545,
+            "lo": 0.0368,
+            "hi": 0.0722
+          },
+          "vs_real_cases": {
+            "est": 0.2489,
+            "lo": 0.2292,
+            "hi": 0.2698
+          }
+        },
+        "combined": {
+          "vs_inspire": {
+            "est": 0.0538,
+            "lo": 0.036,
+            "hi": 0.0724
+          },
+          "vs_real_cases": {
+            "est": 0.0382,
+            "lo": 0.0221,
+            "hi": 0.0549
+          }
+        }
+      }
+    }
+  }
+}

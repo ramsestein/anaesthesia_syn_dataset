@@ -144,6 +144,101 @@ def main():
              "figures (doses, labs, dilutions), reviewed with masked examples; synthetics are not "
              "scanned (generated from aggregates).\n")
 
+    # ---- 7. Transfer with CIs and real-to-real reference ----
+    def cpct(d):
+        return f"{d['est']*100:.0f}% [{d['lo']*100:.0f}, {d['hi']*100:.0f}]"
+
+    def dpts(d):
+        sig = "" if d["lo"] <= 0 <= d["hi"] else " *"
+        return f"{d['est']*100:+.0f} [{d['lo']*100:+.0f}, {d['hi']*100:+.0f}]{sig}"
+
+    def dauc(d):
+        sig = "" if d["lo"] <= 0 <= d["hi"] else " *"
+        return f"{d['est']:+.3f} [{d['lo']:+.3f}, {d['hi']:+.3f}]{sig}"
+
+    tc = load("results", "transfer_ci", "metrics.json")
+    if tc:
+        bases = list(next(iter(tc["inspire"].values()))["contribution"])
+        L.append("## 7. Transfer with confidence intervals and a real-to-real reference\n")
+        L.append(f"Percentile bootstrap over the test set ({tc['B']:,} resamples, paired across "
+                 "arms); estimate [95% CI]; `*` = CI excludes 0. Models and training samples are "
+                 "fixed, so CIs reflect test-set sampling only. The synthetic arm is trained on the "
+                 "same 250k sample used for INSPIRE, so ICU figures differ slightly from section 2. "
+                 "Full tables in `results/transfer_ci/REPORT.md`.\n")
+        L.append("**INSPIRE** - over-chance retention of the full dataset (TSTR) and synthetic "
+                 "contribution over the real-cases-only baseline (retention points):\n")
+        L.append("| Base |" + "".join(f" {OBJ_LABEL[o]} TSTR | {OBJ_LABEL[o]} Δ |" for o in OBJ))
+        L.append("|---|" + "---:|---:|" * len(OBJ))
+        for b in bases:
+            L.append(f"| {b} |" + "".join(
+                f" {cpct(tc['inspire'][o]['arms'][f'tstr_{b}']['retention'])} |"
+                f" {dpts(tc['inspire'][o]['contribution'][b])} |" for o in OBJ))
+        L.append("\n**MIMIC-IV / eICU** - surgical group from age, sex and BMI. Retention by "
+                 "training source; the reference is a model brought from ANOTHER REAL cohort:\n")
+        sites = list(tc["icu"])
+        site_label = {"mimic": "MIMIC", "eicu": "eICU", "icu_combined": "MIMIC + eICU"}
+        rows = [("inspire", "INSPIRE (real)"), ("other_icu", "the other ICU database (real)")]
+        rows += [(f"real_cases_{b}", f"real extracted cases, {b}") for b in bases]
+        rows += [(f"synthetic_{b}", f"**synthetic dataset, {b}**") for b in bases]
+        L.append("| Trained on | " + " | ".join(site_label[s] for s in sites) + " |")
+        L.append("|---|" + "---:|" * len(sites))
+        for k, lab in rows:
+            L.append(f"| {lab} | " + " | ".join(
+                cpct(tc["icu"][s]["arms"][k]["retention"]) if k in tc["icu"][s]["arms"] else "-"
+                for s in sites) + " |")
+        L.append("\nPaired difference in retention points, synthetic minus real source:\n")
+        L.append("| Base | Test site | vs INSPIRE | vs other ICU | vs real extracted cases |")
+        L.append("|---|---|---:|---:|---:|")
+        for b in bases:
+            for s in sites:
+                d = tc["icu"][s]["synthetic_minus_real"][b]
+                L.append(f"| {b} | {site_label[s]} | {dpts(d['vs_inspire'])} | "
+                         f"{dpts(d['vs_other_icu']) if 'vs_other_icu' in d else '-'} | "
+                         f"{dpts(d['vs_real_cases'])} |")
+        L.append("")
+
+    # ---- 8. Local recalibration ----
+    lr = load("results", "local_recalibration", "metrics.json")
+    if lr:
+        names = list(lr["tasks"])
+        bases = list(lr["tasks"][names[0]]["bases"])
+        L.append("## 8. Pretraining on the synthetic dataset and recalibrating locally\n")
+        L.append("A fixed 30% local test set is held out at each site. `recal` = model trained on "
+                 "the synthetic dataset plus a logistic recalibration fitted on *n* local patients; "
+                 "`local only` = model trained on those same *n* patients. Cells are the paired AUC "
+                 "difference recal - local only, mean [95% CI] over independent local subsamples "
+                 "(" + ", ".join(f"{v} at n={int(k):,}" for k, v in lr["reps"].items()) + "); "
+                 "`*` = CI excludes 0; positive = pretraining on the synthetic dataset wins. "
+                 "Full tables, the stacking arm and figures in "
+                 "`results/local_recalibration/REPORT.md`.\n")
+        for b in bases:
+            L.append(f"**Base: {b}**\n")
+            L.append("| n local | " + " | ".join(names) + " |")
+            L.append("|---:|" + "---:|" * len(names))
+            ns = list(lr["tasks"][names[0]]["local_only"])
+            for n in ns:
+                L.append(f"| {int(n):,} | " + " | ".join(
+                    dauc(lr["tasks"][t]["bases"][b]["recal_minus_local"][n]["auc"])
+                    if n in lr["tasks"][t]["bases"][b]["recal_minus_local"] else "-"
+                    for t in names) + " |")
+            L.append("")
+        L.append("Calibration (log-loss, lower is better; base permissive):\n")
+        L.append("| Task | zero-shot | recal, n=100 | recal, n=1,000 | local only, n=100 | local only, n=1,000 | ceiling |")
+        L.append("|---|---:|---:|---:|---:|---:|---:|")
+        for t in names:
+            T = lr["tasks"][t]; Bd = T["bases"][bases[0]]
+            L.append(f"| {t} | {Bd['zero_shot']['logloss']:.3f} | {Bd['recal']['100']['logloss']['est']:.3f} | "
+                     f"{Bd['recal']['1000']['logloss']['est']:.3f} | {T['local_only']['100']['logloss']['est']:.3f} | "
+                     f"{T['local_only']['1000']['logloss']['est']:.3f} | {T['ceiling']['logloss']:.3f} |")
+        L.append("\nReading: with few local patients (up to roughly 1,000-10,000 depending on the "
+                 "task) a synthetic-pretrained model recalibrated locally discriminates better than "
+                 "a model trained on the local patients alone; with more local data the local model "
+                 "matches or overtakes it. Applied without recalibration the synthetic model is "
+                 "poorly calibrated. At the same small n the recalibrated model is better "
+                 "calibrated than the local-only model in every task, but 100 local patients are "
+                 "not always enough (on MIMIC they are worse than zero-shot); around 1,000 local "
+                 "patients improve on zero-shot in all five tasks, without reaching the ceiling.\n")
+
     os.makedirs(os.path.join(RAIZ, "docs"), exist_ok=True)
     ruta = os.path.join(RAIZ, "docs", "validation_summary.md")
     with open(ruta, "w", encoding="utf-8") as fo:
